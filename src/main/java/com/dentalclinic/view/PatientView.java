@@ -1,4 +1,3 @@
-
 package com.dentalclinic.view;
 
 import com.dentalclinic.model.Patient;

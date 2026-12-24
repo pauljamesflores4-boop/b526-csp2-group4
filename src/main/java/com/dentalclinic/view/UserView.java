@@ -62,7 +62,6 @@ public class UserView {
         return readInt();
     }
 
-    // Display one user in table format
     public void displayUser(User user) {
         if (user == null) {
             System.out.println("\nUser not found.");

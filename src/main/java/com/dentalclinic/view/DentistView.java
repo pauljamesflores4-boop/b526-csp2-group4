@@ -1,6 +1,8 @@
+
 package com.dentalclinic.view;
 
 import com.dentalclinic.model.Dentist;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -59,25 +61,57 @@ public class DentistView {
             return;
         }
 
-        System.out.println("\n========== DENTIST DETAILS ==========");
-        System.out.println("Dentist ID: " + dentist.getDentistId());
-        System.out.println("User ID: " + dentist.getUserId());
-        System.out.println("Specialization: " + dentist.getSpecialization());
-        System.out.println("License Number: " + dentist.getLicenseNumber());
-        System.out.println("Availability: " + dentist.getAvailability());
-        System.out.println("=====================================");
+        List<String[]> rows = new ArrayList<>();
+
+        rows.add(new String[]{
+                String.valueOf(dentist.getDentistId()),
+                String.valueOf(dentist.getUserId()),
+                dentist.getSpecialization(),
+                dentist.getLicenseNumber(),
+                dentist.getAvailability()
+        });
+
+        TableFormatter.printTable(
+                "DENTIST DETAILS",
+                new String[]{
+                        "DENTIST ID",
+                        "USER ID",
+                        "SPECIALIZATION",
+                        "LICENSE NUMBER",
+                        "AVAILABILITY"
+                },
+                rows,
+                new int[]{12, 10, 22, 20, 18}
+        );
     }
 
     public void displayAllDentists(List<Dentist> dentists) {
-        if (dentists == null || dentists.isEmpty()) {
-            System.out.println("\nNo dentist records found.");
-            return;
+        List<String[]> rows = new ArrayList<>();
+
+        if (dentists != null) {
+            for (Dentist dentist : dentists) {
+                rows.add(new String[]{
+                        String.valueOf(dentist.getDentistId()),
+                        String.valueOf(dentist.getUserId()),
+                        dentist.getSpecialization(),
+                        dentist.getLicenseNumber(),
+                        dentist.getAvailability()
+                });
+            }
         }
 
-        System.out.println("\n========== DENTIST LIST ==========");
-        for (Dentist dentist : dentists) {
-            displayDentist(dentist);
-        }
+        TableFormatter.printTable(
+                "DENTIST LIST",
+                new String[]{
+                        "DENTIST ID",
+                        "USER ID",
+                        "SPECIALIZATION",
+                        "LICENSE NUMBER",
+                        "AVAILABILITY"
+                },
+                rows,
+                new int[]{12, 10, 22, 20, 18}
+        );
     }
 
     public void displaySuccessMessage(String message) {

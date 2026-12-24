@@ -122,7 +122,6 @@ public class PatientServiceImpl implements PatientService {
             return false;
         }
 
-        // Prevent another patient from using the same email
         Optional<Patient> emailOwner =
                 patientRepository.findByEmail(patient.getEmail().trim());
 

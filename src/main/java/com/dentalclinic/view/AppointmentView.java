@@ -1,14 +1,18 @@
 package com.dentalclinic.view;
 
 import com.dentalclinic.model.Appointment;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class AppointmentView {
+
     private final Scanner scanner;
+
     public AppointmentView(Scanner scanner) {
         this.scanner = scanner;
     }
@@ -45,12 +49,12 @@ public class AppointmentView {
         try {
             System.out.print("Appointment Date (YYYY-MM-DD): ");
             appointment.setAppointmentDate(
-                    LocalDate.parse(scanner.nextLine())
+                    LocalDate.parse(scanner.nextLine().trim())
             );
 
             System.out.print("Appointment Time (HH:MM): ");
             appointment.setAppointmentTime(
-                    LocalTime.parse(scanner.nextLine())
+                    LocalTime.parse(scanner.nextLine().trim())
             );
 
         } catch (DateTimeParseException e) {
@@ -71,7 +75,6 @@ public class AppointmentView {
         return readInt();
     }
 
-
     public String getAppointmentStatus() {
         System.out.println("\nAppointment Status Options:");
         System.out.println("1. Pending");
@@ -83,6 +86,7 @@ public class AppointmentView {
         System.out.print("Select status: ");
 
         int choice = readInt();
+
         switch (choice) {
             case 1:
                 return "Pending";
@@ -107,28 +111,65 @@ public class AppointmentView {
             return;
         }
 
-        System.out.println("\n========== APPOINTMENT DETAILS ==========");
-        System.out.println("Appointment ID: " + appointment.getAppointmentId());
-        System.out.println("Patient ID: " + appointment.getPatientId());
-        System.out.println("Dentist ID: " + appointment.getDentistId());
-        System.out.println("Date: " + appointment.getAppointmentDate());
-        System.out.println("Time: " + appointment.getAppointmentTime());
-        System.out.println("Status: " + appointment.getAppointmentStatus());
-        System.out.println("Notes: " + appointment.getNotes());
-        System.out.println("=========================================");
+        List<String[]> rows = new ArrayList<>();
+
+        rows.add(new String[]{
+                String.valueOf(appointment.getAppointmentId()),
+                String.valueOf(appointment.getPatientId()),
+                String.valueOf(appointment.getDentistId()),
+                String.valueOf(appointment.getAppointmentDate()),
+                String.valueOf(appointment.getAppointmentTime()),
+                appointment.getAppointmentStatus(),
+                appointment.getNotes()
+        });
+
+        TableFormatter.printTable(
+                "APPOINTMENT DETAILS",
+                new String[]{
+                        "APPOINTMENT ID",
+                        "PATIENT ID",
+                        "DENTIST ID",
+                        "DATE",
+                        "TIME",
+                        "STATUS",
+                        "NOTES"
+                },
+                rows,
+                new int[]{16, 12, 12, 13, 10, 15, 30}
+        );
     }
 
     public void displayAllAppointments(List<Appointment> appointments) {
-        if (appointments == null || appointments.isEmpty()) {
-            System.out.println("\nNo appointment records found.");
-            return;
+        List<String[]> rows = new ArrayList<>();
+
+        if (appointments != null) {
+            for (Appointment appointment : appointments) {
+                rows.add(new String[]{
+                        String.valueOf(appointment.getAppointmentId()),
+                        String.valueOf(appointment.getPatientId()),
+                        String.valueOf(appointment.getDentistId()),
+                        String.valueOf(appointment.getAppointmentDate()),
+                        String.valueOf(appointment.getAppointmentTime()),
+                        appointment.getAppointmentStatus(),
+                        appointment.getNotes()
+                });
+            }
         }
 
-        System.out.println("\n========== APPOINTMENT LIST ==========");
-
-        for (Appointment appointment : appointments) {
-            displayAppointment(appointment);
-        }
+        TableFormatter.printTable(
+                "APPOINTMENT LIST",
+                new String[]{
+                        "APPOINTMENT ID",
+                        "PATIENT ID",
+                        "DENTIST ID",
+                        "DATE",
+                        "TIME",
+                        "STATUS",
+                        "NOTES"
+                },
+                rows,
+                new int[]{16, 12, 12, 13, 10, 15, 30}
+        );
     }
 
     public void displaySuccessMessage(String message) {
@@ -141,8 +182,9 @@ public class AppointmentView {
 
     private int readInt() {
         try {
-            return Integer.parseInt(scanner.nextLine());
+            return Integer.parseInt(scanner.nextLine().trim());
         } catch (NumberFormatException e) {
+            System.out.println("Invalid input. Please enter a valid number.");
             return -1;
         }
     }

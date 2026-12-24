@@ -240,6 +240,10 @@ public class Main {
                         patientController.managePatients();
                         break;
 
+                    case 6:
+                        appointmentController.manageAppointments();
+                        break;
+
                     case 0:
                         loggedIn = false;
                         break;
@@ -254,20 +258,29 @@ public class Main {
 
                 int choice = readChoice(scanner);
 
+
                 switch (choice) {
                     case 1:
-                        appointmentController.manageAppointments();
+                        userController.manageUsers();
                         break;
 
                     case 2:
-                        patientController.managePatients();
+                        dentistController.manageDentists();
                         break;
 
                     case 3:
-                        dentalRecordController.manageDentalRecords();
+                        dentalServiceController.manageDentalServices();
                         break;
 
                     case 4:
+                        reportController.manageReports();
+                        break;
+
+                    case 5:
+                        patientController.managePatients();
+                        break;
+
+                    case 6:
                         appointmentController.manageAppointments();
                         break;
 
@@ -278,6 +291,7 @@ public class Main {
                     default:
                         System.out.println("Invalid menu choice.");
                 }
+
 
             } else if ("Receptionist".equals(role)) {
 

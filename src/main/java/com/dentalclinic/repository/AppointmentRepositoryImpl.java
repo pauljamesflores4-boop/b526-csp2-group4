@@ -229,24 +229,34 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
     public boolean delete(int appointmentId) {
 
         String sql = """
-                DELETE FROM appointments
-                WHERE appointment_id = ?
-                """;
+            DELETE FROM appointments
+            WHERE appointment_id = ?
+            """;
+
+        System.out.println("[DEBUG] Repository delete() called.");
+        System.out.println("[DEBUG] Appointment ID: " + appointmentId);
 
         try (Connection connection = DbConnection.connect();
              PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setInt(1, appointmentId);
 
-            return statement.executeUpdate() > 0;
+            int affectedRows = statement.executeUpdate();
+
+            System.out.println("[DEBUG] Affected rows: " + affectedRows);
+
+            return affectedRows > 0;
 
         } catch (SQLException e) {
+            System.out.println("[DEBUG] SQL Exception occurred.");
+            System.out.println("SQL Error Code: " + e.getErrorCode());
+            System.out.println("SQL State: " + e.getSQLState());
+            System.out.println("SQL Message: " + e.getMessage());
             e.printStackTrace();
         }
 
         return false;
     }
-
     private Appointment mapResultSetToAppointment(ResultSet resultSet)
             throws SQLException {
 

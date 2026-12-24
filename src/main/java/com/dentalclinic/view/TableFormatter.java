@@ -1,4 +1,3 @@
-
 package com.dentalclinic.view;
 
 import java.util.List;
@@ -6,7 +5,6 @@ import java.util.List;
 public class TableFormatter {
 
     private TableFormatter() {
-        // Utility class
     }
 
     public static void printTable(
