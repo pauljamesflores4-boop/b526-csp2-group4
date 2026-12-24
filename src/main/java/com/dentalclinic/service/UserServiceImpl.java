@@ -162,10 +162,9 @@ public class UserServiceImpl implements UserService {
         return userRepository.delete(userId);
     }
 
+
     @Override
-    public Optional<User> login(
-            String username,
-            String password) {
+    public Optional<User> login(String username, String password) {
 
         if (username == null || username.isBlank() ||
                 password == null || password.isBlank()) {
@@ -181,21 +180,55 @@ public class UserServiceImpl implements UserService {
 
         User user = userOptional.get();
 
-        if (!"Active".equals(user.getStatus())) {
+        if (!"Active".equalsIgnoreCase(user.getStatus())) {
+            return Optional.empty();
+        }
+
+        String storedPassword = user.getPassword();
+
+        if (storedPassword == null || storedPassword.isBlank()) {
             return Optional.empty();
         }
 
         try {
-            if (BCrypt.checkpw(password, user.getPassword())) {
-                return Optional.of(user);
+
+            // Check whether the stored password is BCrypt
+            if (storedPassword.startsWith("$2a$") ||
+                    storedPassword.startsWith("$2b$") ||
+                    storedPassword.startsWith("$2y$")) {
+
+                if (BCrypt.checkpw(password, storedPassword)) {
+                    return Optional.of(user);
+                }
+
+                return Optional.empty();
             }
+
+            // Legacy plain-text password migration
+            if (java.security.MessageDigest.isEqual(
+                    password.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                    storedPassword.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
+
+                String hashedPassword = BCrypt.hashpw(
+                        password,
+                        BCrypt.gensalt(12)
+                );
+
+                user.setPassword(hashedPassword);
+
+                // Save the migrated BCrypt password
+                if (userRepository.update(user)) {
+                    return Optional.of(user);
+                }
+            }
+
         } catch (IllegalArgumentException e) {
-            // Reject passwords that are not stored as valid BCrypt hashes
             return Optional.empty();
         }
 
         return Optional.empty();
     }
+
 
     @Override
     public boolean changePassword(

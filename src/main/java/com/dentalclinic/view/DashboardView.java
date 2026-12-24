@@ -1,3 +1,4 @@
+
 package com.dentalclinic.view;
 
 public class DashboardView {
@@ -17,6 +18,7 @@ public class DashboardView {
         System.out.println("2. Manage Dentists");
         System.out.println("3. Manage Dental Services");
         System.out.println("4. View Reports");
+        System.out.println("5. Manage Patients");
         System.out.println("0. Logout");
         System.out.println("=====================================");
     }

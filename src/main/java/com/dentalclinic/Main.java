@@ -236,6 +236,10 @@ public class Main {
                         reportController.manageReports();
                         break;
 
+                    case 5:
+                        patientController.managePatients();
+                        break;
+
                     case 0:
                         loggedIn = false;
                         break;

@@ -1,147 +1,204 @@
 # Dental Clinic Management System
 
-## 1. Project Overview
+A Java-based Dental Clinic Management System designed to help dental clinics manage users, patients, dentists, appointments, dental services, medical records, and billing operations.
 
-The Dental Clinic Management System is a Java-based application designed to help manage the daily operations of a dental clinic. It aims to organize patient information, dentist profiles, appointment scheduling, dental records, dental services, and billing transactions in a centralized system.
+## Project Overview
 
-The system provides different functionalities depending on the user's role: Admin, Dentist, and Receptionist.
+The Dental Clinic Management System is a console-based application developed using Java and MySQL. It aims to organize clinic operations, simplify patient information management, and provide structured access to clinic records based on user roles.
 
-## 2. Objectives
+The system follows a **Three-Tier Architecture** to separate the presentation, business logic, and data access layers.
 
-- Manage patient information and records.
-- Organize dentist profiles and availability.
-- Schedule and manage dental appointments.
-- Maintain dental treatment records and history.
-- Manage available dental services and service fees.
-- Generate invoices and record patient payments.
-- Provide role-based access to system functionalities.
-
-## 3. User Roles
-
-| Role | Responsibilities |
-|---|---|
-| Admin | Manage user accounts, dentist profiles, dental services, and view reports. |
-| Dentist | View appointment schedules, access patient information, update appointment status, and manage dental records. |
-| Receptionist | Register patients, manage patient information, schedule appointments, and handle billing transactions. |
-
-## 4. System Features
-
-### Account Administration
-- User Account Management
-- Dentist Profile Management
-- Dental Services Management
-- Reports
-
-### Patient and Appointment Management
-- Patient Registration
-- Patient Information Management
-- Appointment Scheduling
-- Appointment Management
-
-### Dental Care
-- View Appointment Schedule
-- View Patient Information
-- Update Appointment Status
-- Create and Update Dental Records
-- View Dental History
-
-### Billing
-- Generate Invoice
-- Record Payment
-- View Payment History
-
-## 5. Technology Stack
+## Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Java 17 | Main programming language |
 | MySQL | Relational database |
-| JDBC | Database connectivity |
 | Maven | Dependency management and build automation |
+| JDBC | Database connectivity |
 | jBCrypt | Password hashing |
 | IntelliJ IDEA | Development environment |
-| Git and GitHub | Version control and collaboration |
+| Git / GitHub | Version control |
 
-## 6. Database Design
-
-The system uses a MySQL database named `dental_clinic_db`.
-
-### Database Tables
-
-1. `users` – Stores user account information and roles.
-2. `patients` – Stores patient personal information.
-3. `dentists` – Stores dentist profiles and professional information.
-4. `appointments` – Stores appointment schedules and statuses.
-5. `dental_records` – Stores dental examination and treatment records.
-6. `dental_services` – Stores available dental services and fees.
-7. `appointment_services` – Stores the dental services associated with appointments.
-8. `invoices` – Stores billing and invoice information.
-9. `payments` – Stores payment transactions.
-
-## 7. System Architecture
+## System Architecture
 
 The application follows a Three-Tier Architecture:
 
-### Presentation Tier
-Responsible for the user interface and handling user interactions.
+### 1. Presentation Layer
+Handles user interaction, menus, and console output.
 
-### Application Tier
-Responsible for business logic, validation, authentication, and processing system operations.
+Package:
+`com.dentalclinic.view`
 
-### Data Tier
-Responsible for database operations and managing information stored in MySQL.
+### 2. Business Logic Layer
+Processes application operations and applies business rules.
 
-## 8. Project Structure
+Package:
+`com.dentalclinic.service`
 
-The project follows a modular Java package structure:
+### 3. Data Access Layer
+Handles database operations through repositories using JDBC.
 
-```text
-DentalClinicManagement/
-├── src/
-│   └── main/
-│       └── java/
-│           └── com/
-│               └── dentalclinic/
-│                   ├── presentation/
-│                   ├── business/
-│                   └── data/
-├── pom.xml
-├── .gitignore
-└── README.md
-```
+Package:
+`com.dentalclinic.repository`
 
-*Note: Update this structure as the actual implementation develops.*
+### Supporting Packages
 
-## 9. Installation and Setup
+- `com.dentalclinic.model` – Contains the application's data models.
+- `com.dentalclinic.controller` – Connects the presentation layer with the business logic.
+- `com.dentalclinic.config` – Contains database connection configuration.
+- `com.dentalclinic` – Contains the application's main entry point.
+
+## System Modules
+
+The system includes the following modules:
+
+| Module | Description |
+|---|---|
+| User Management | Manage user accounts and access roles. |
+| Patient Management | Register, view, search, update, and delete patient information. |
+| Dentist Management | Manage dentist information. |
+| Appointment Management | Handle patient appointments and appointment status. |
+| Dental Services | Manage available dental services. |
+| Medical Records | Manage patient dental and medical records. |
+| Billing Management | Handle invoices and payment records. |
+| Reports | Provide access to clinic reports. |
+
+*Module availability and permissions depend on the implemented controllers and user roles.*
+
+## User Roles
+
+The system supports three main user roles:
+
+- **Admin** – Manages user accounts, dentists, dental services, reports, and patient information.
+- **Dentist** – Accesses appointment schedules, patient information, and dental records.
+- **Receptionist** – Handles patient management, appointments, billing, and patient records.
+
+## Database Design
+
+Database name:
+
+`dental_clinic_db`
+
+The database follows the project's Entity Relationship Diagram (ERD), which contains seven main tables:
+
+1. `USERS`
+2. `PATIENTS`
+3. `DOCTORS`
+4. `APPOINTMENTS`
+5. `MEDICAL_SERVICES`
+6. `APPOINTMENT_SERVICES`
+7. `MEDICAL_RECORDS`
+
+The application also contains billing-related components for invoice and payment operations. Confirm their final database table definitions against the actual project schema.
+
+## Installation and Setup
 
 ### Prerequisites
 
-- Java Development Kit (JDK) 17
-- IntelliJ IDEA
+Before running the application, make sure you have:
+
+- Java Development Kit (JDK) 17 or compatible version
 - MySQL Server
+- IntelliJ IDEA
 - Maven
 
-### Setup Instructions
+### 1. Clone the Repository
 
-1. Clone or download the project repository.
-2. Open the project in IntelliJ IDEA.
-3. Configure the MySQL database.
-4. Create the `dental_clinic_db` database.
-5. Execute the database SQL script.
-6. Configure the database connection credentials.
-7. Reload Maven dependencies.
-8. Run the `src/main/java/com/dentalclinic/Main.java` file.
+```bash
+git clone <your-github-repository-url>
+```
 
-## 10. Project Status
+### 2. Open the Project
 
-**Development Status:** In Progress
+1. Open IntelliJ IDEA.
+2. Select **Open**.
+3. Locate the cloned project folder.
+4. Allow Maven to load and download the dependencies.
 
-Features, screenshots, and setup instructions will be updated as development progresses.
+### 3. Configure the Database
 
-## 11. Developers
+1. Start your MySQL Server.
+2. Create the database:
 
-Add the names of all project members here.
+```sql
+CREATE DATABASE dental_clinic_db;
+```
 
-## 12. License
+3. Import or execute your project's database schema.
+4. Configure your database connection in `DbConnection.java`.
 
-This project is developed for academic purposes.
+Update the connection settings according to your local MySQL configuration.
+
+**Important:** Do not upload actual database passwords or other sensitive credentials to a public repository.
+
+### 4. Build the Project
+
+Open the IntelliJ terminal and execute:
+
+```bash
+mvn clean install
+```
+
+### 5. Run the Application
+
+Locate and run:
+
+`Main.java`
+
+The application will initialize the database connection and display the login interface.
+
+## Testing
+
+The system can be tested through its console menus.
+
+Current verified test operations:
+
+- User registration and account management
+- User search and update
+- Patient registration
+- Viewing all patient records
+- Patient information displayed in formatted console tables
+
+Additional CRUD operations should be tested as their respective modules are completed.
+
+## Project Structure
+
+```text
+ClinicManagement/
+│
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/
+│       │       └── dentalclinic/
+│       │           ├── config/
+│       │           ├── model/
+│       │           ├── repository/
+│       │           ├── service/
+│       │           ├── controller/
+│       │           ├── view/
+│       │           └── Main.java
+│       │
+│       └── resources/
+│
+├── pom.xml
+└── README.md
+```
+
+## Project Objectives
+
+- Digitize essential dental clinic operations.
+- Organize patient and dentist information.
+- Simplify appointment and dental service management.
+- Maintain organized medical and billing records.
+- Apply object-oriented programming and software architecture principles.
+- Practice Java database connectivity and relational database management.
+
+## Development Status
+
+The system is under development. Features are being implemented and tested incrementally.
+
+## License
+
+This project is developed for educational and academic purposes.

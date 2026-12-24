@@ -1,6 +1,8 @@
+
 package com.dentalclinic.view;
 
 import com.dentalclinic.model.DentalService;
+
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Scanner;
@@ -8,10 +10,13 @@ import java.util.Scanner;
 public class DentalServiceView {
 
     private final Scanner scanner;
+
     public DentalServiceView(Scanner scanner) {
         this.scanner = scanner;
     }
+
     public void displayDentalServiceMenu() {
+
         System.out.println("\n========== DENTAL SERVICE MANAGEMENT ==========");
         System.out.println("1. Add New Dental Service");
         System.out.println("2. View All Dental Services");
@@ -20,6 +25,7 @@ public class DentalServiceView {
         System.out.println("5. Delete Dental Service");
         System.out.println("0. Back to Dashboard");
         System.out.println("===============================================");
+
         System.out.print("Enter your choice: ");
     }
 
@@ -28,30 +34,45 @@ public class DentalServiceView {
     }
 
     public DentalService getDentalServiceDetails() {
+
         DentalService dentalService = new DentalService();
-
         System.out.println("\n========== DENTAL SERVICE INFORMATION ==========");
-
         System.out.print("Service Name: ");
-        dentalService.setServiceName(scanner.nextLine());
-
+        String serviceName = scanner.nextLine().trim();
+        if (serviceName.isEmpty()) {
+            System.out.println("Service name cannot be empty.");
+            return null;
+        }
+        dentalService.setServiceName(serviceName);
         System.out.print("Description: ");
-        dentalService.setDescription(scanner.nextLine());
-
+        String description = scanner.nextLine().trim();
+        dentalService.setDescription(description);
         System.out.print("Service Fee: ");
 
         try {
-            dentalService.setServiceFee(
-                    new BigDecimal(scanner.nextLine())
-            );
+            BigDecimal serviceFee =
+                    new BigDecimal(scanner.nextLine().trim());
+            if (serviceFee.signum() < 0) {
+                System.out.println("Service fee cannot be negative.");
+                return null;
+            }
+            dentalService.setServiceFee(serviceFee);
         } catch (NumberFormatException e) {
-            System.out.println("Invalid service fee.");
+            System.out.println("Invalid service fee. Please enter a valid amount.");
             return null;
         }
-
-        System.out.print("Status (Active/Inactive): ");
-        dentalService.setStatus(scanner.nextLine());
-
+        System.out.print("Status (Available/Unavailable): ");
+        String status = scanner.nextLine().trim();
+        if (status.equalsIgnoreCase("Available")) {
+            dentalService.setStatus("Available");
+        } else if (status.equalsIgnoreCase("Unavailable")) {
+            dentalService.setStatus("Unavailable");
+        } else {
+            System.out.println(
+                    "Invalid status. Use Available or Unavailable."
+            );
+            return null;
+        }
         return dentalService;
     }
 
@@ -65,7 +86,6 @@ public class DentalServiceView {
             System.out.println("\nDental service not found.");
             return;
         }
-
         System.out.println("\n========== DENTAL SERVICE DETAILS ==========");
         System.out.println("Service ID: " + dentalService.getServiceId());
         System.out.println("Service Name: " + dentalService.getServiceName());
@@ -80,26 +100,25 @@ public class DentalServiceView {
             System.out.println("\nNo dental services found.");
             return;
         }
-
         System.out.println("\n========== DENTAL SERVICE LIST ==========");
-
         for (DentalService service : services) {
             displayDentalService(service);
         }
     }
 
     public void displaySuccessMessage(String message) {
-        System.out.println("\n" + message);
+        System.out.println("\nSUCCESS: " + message);
     }
 
     public void displayErrorMessage(String message) {
-        System.out.println("\nError: " + message);
+        System.out.println("\nERROR: " + message);
     }
 
     private int readInt() {
         try {
-            return Integer.parseInt(scanner.nextLine());
+            return Integer.parseInt(scanner.nextLine().trim());
         } catch (NumberFormatException e) {
+            System.out.println("Invalid input. Please enter a valid number.");
             return -1;
         }
     }

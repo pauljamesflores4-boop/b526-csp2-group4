@@ -1,6 +1,9 @@
+
 package com.dentalclinic.view;
 
 import com.dentalclinic.model.User;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -59,20 +62,37 @@ public class UserView {
         return readInt();
     }
 
+    // Display one user in table format
     public void displayUser(User user) {
         if (user == null) {
             System.out.println("\nUser not found.");
             return;
         }
 
-        System.out.println("\n========== USER DETAILS ==========");
-        System.out.println("User ID: " + user.getUserId());
-        System.out.println("Full Name: " + user.getFullName());
-        System.out.println("Username: " + user.getUsername());
-        System.out.println("Role: " + user.getRole());
-        System.out.println("Email: " + user.getEmail());
-        System.out.println("Status: " + user.getStatus());
-        System.out.println("==================================");
+        List<String[]> rows = new ArrayList<>();
+
+        rows.add(new String[]{
+                String.valueOf(user.getUserId()),
+                user.getFullName(),
+                user.getUsername(),
+                user.getRole(),
+                user.getEmail(),
+                user.getStatus()
+        });
+
+        TableFormatter.printTable(
+                "USER DETAILS",
+                new String[]{
+                        "ID",
+                        "FULL NAME",
+                        "USERNAME",
+                        "ROLE",
+                        "EMAIL",
+                        "STATUS"
+                },
+                rows,
+                new int[]{5, 30, 15, 14, 32, 12}
+        );
     }
 
     public void displayAllUsers(List<User> users) {
@@ -81,11 +101,32 @@ public class UserView {
             return;
         }
 
-        System.out.println("\n========== USER ACCOUNT LIST ==========");
+        List<String[]> rows = new ArrayList<>();
 
         for (User user : users) {
-            displayUser(user);
+            rows.add(new String[]{
+                    String.valueOf(user.getUserId()),
+                    user.getFullName(),
+                    user.getUsername(),
+                    user.getRole(),
+                    user.getEmail(),
+                    user.getStatus()
+            });
         }
+
+        TableFormatter.printTable(
+                "USER ACCOUNT LIST",
+                new String[]{
+                        "ID",
+                        "FULL NAME",
+                        "USERNAME",
+                        "ROLE",
+                        "EMAIL",
+                        "STATUS"
+                },
+                rows,
+                new int[]{5, 30, 15, 14, 32, 12}
+        );
     }
 
     public void displaySuccessMessage(String message) {
