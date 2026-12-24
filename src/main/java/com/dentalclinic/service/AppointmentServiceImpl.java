@@ -16,7 +16,6 @@ public class AppointmentServiceImpl implements AppointmentService {
     private final PatientRepository patientRepository;
     private final DentistRepository dentistRepository;
 
-    // Constructor
     public AppointmentServiceImpl(
             AppointmentRepository appointmentRepository,
             PatientRepository patientRepository,
@@ -27,13 +26,11 @@ public class AppointmentServiceImpl implements AppointmentService {
         this.dentistRepository = dentistRepository;
     }
 
-    // 1. GET ALL APPOINTMENTS
     @Override
     public List<Appointment> getAllAppointments() {
         return appointmentRepository.findAll();
     }
 
-    // 2. GET APPOINTMENT BY ID
     @Override
     public Optional<Appointment> getAppointmentById(int appointmentId) {
 
@@ -44,7 +41,6 @@ public class AppointmentServiceImpl implements AppointmentService {
         return appointmentRepository.findById(appointmentId);
     }
 
-    // 3. GET APPOINTMENTS BY PATIENT ID
     @Override
     public List<Appointment> getAppointmentsByPatientId(int patientId) {
 
@@ -55,7 +51,6 @@ public class AppointmentServiceImpl implements AppointmentService {
         return appointmentRepository.findByPatientId(patientId);
     }
 
-    // 4. GET APPOINTMENTS BY DENTIST ID
     @Override
     public List<Appointment> getAppointmentsByDentistId(int dentistId) {
 
@@ -66,7 +61,6 @@ public class AppointmentServiceImpl implements AppointmentService {
         return appointmentRepository.findByDentistId(dentistId);
     }
 
-    // 5. GET APPOINTMENTS BY DATE
     @Override
     public List<Appointment> getAppointmentsByDate(LocalDate appointmentDate) {
 
@@ -77,7 +71,6 @@ public class AppointmentServiceImpl implements AppointmentService {
         return appointmentRepository.findByDate(appointmentDate);
     }
 
-    // 6. SCHEDULE APPOINTMENT
     @Override
     public boolean scheduleAppointment(Appointment appointment) {
 
@@ -85,19 +78,16 @@ public class AppointmentServiceImpl implements AppointmentService {
             return false;
         }
 
-        // Verify patient exists
         if (patientRepository.findById(
                 appointment.getPatientId()).isEmpty()) {
             return false;
         }
 
-        // Verify dentist exists
         if (dentistRepository.findById(
                 appointment.getDentistId()).isEmpty()) {
             return false;
         }
 
-        // Check dentist scheduling conflict
         if (hasSchedulingConflict(appointment, 0)) {
             return false;
         }
@@ -105,7 +95,6 @@ public class AppointmentServiceImpl implements AppointmentService {
         return appointmentRepository.save(appointment);
     }
 
-    // 7. UPDATE APPOINTMENT
     @Override
     public boolean updateAppointment(Appointment appointment) {
 
@@ -118,25 +107,21 @@ public class AppointmentServiceImpl implements AppointmentService {
             return false;
         }
 
-        // Verify existing appointment
         if (appointmentRepository.findById(
                 appointment.getAppointmentId()).isEmpty()) {
             return false;
         }
 
-        // Verify patient
         if (patientRepository.findById(
                 appointment.getPatientId()).isEmpty()) {
             return false;
         }
 
-        // Verify dentist
         if (dentistRepository.findById(
                 appointment.getDentistId()).isEmpty()) {
             return false;
         }
 
-        // Exclude current appointment from conflict checking
         if (hasSchedulingConflict(
                 appointment, appointment.getAppointmentId())) {
             return false;
@@ -145,7 +130,6 @@ public class AppointmentServiceImpl implements AppointmentService {
         return appointmentRepository.update(appointment);
     }
 
-    // 8. UPDATE APPOINTMENT STATUS
     @Override
     public boolean updateAppointmentStatus(
             int appointmentId,
@@ -164,13 +148,10 @@ public class AppointmentServiceImpl implements AppointmentService {
         }
 
         Appointment appointment = appointmentOptional.get();
-
         appointment.setAppointmentStatus(appointmentStatus);
-
         return appointmentRepository.update(appointment);
     }
 
-    // 9. CANCEL APPOINTMENT
     @Override
     public boolean cancelAppointment(int appointmentId) {
 
@@ -197,7 +178,6 @@ public class AppointmentServiceImpl implements AppointmentService {
         return appointmentRepository.update(appointment);
     }
 
-    // 10. DELETE APPOINTMENT
     @Override
     public boolean deleteAppointment(int appointmentId) {
 
@@ -212,7 +192,6 @@ public class AppointmentServiceImpl implements AppointmentService {
         return appointmentRepository.delete(appointmentId);
     }
 
-    // 11. VALIDATE APPOINTMENT INFORMATION
     private boolean isValidAppointment(Appointment appointment) {
 
         if (appointment == null) {
@@ -236,7 +215,6 @@ public class AppointmentServiceImpl implements AppointmentService {
         return isValidStatus(appointment.getAppointmentStatus());
     }
 
-    // 12. VALIDATE APPOINTMENT STATUS
     private boolean isValidStatus(String status) {
 
         return "Pending".equals(status) ||
@@ -247,7 +225,6 @@ public class AppointmentServiceImpl implements AppointmentService {
                 "Cancelled".equals(status);
     }
 
-    // 13. CHECK SCHEDULING CONFLICT
     private boolean hasSchedulingConflict(
             Appointment appointment,
             int excludedAppointmentId) {

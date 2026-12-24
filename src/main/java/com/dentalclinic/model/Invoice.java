@@ -1,4 +1,3 @@
-
 package com.dentalclinic.model;
 
 import java.math.BigDecimal;
@@ -13,11 +12,9 @@ public class Invoice {
     private BigDecimal totalAmount;
     private String invoiceStatus;
 
-    // Default constructor
     public Invoice() {
     }
 
-    // Parameterized constructor
     public Invoice(int invoiceId, int appointmentId, int patientId,
                    LocalDate invoiceDate, BigDecimal totalAmount,
                    String invoiceStatus) {
@@ -29,7 +26,6 @@ public class Invoice {
         this.invoiceStatus = invoiceStatus;
     }
 
-    // Getters and Setters
     public int getInvoiceId() {
         return invoiceId;
     }

@@ -1,4 +1,3 @@
-
 package com.dentalclinic.model;
 
 import java.time.LocalDate;
@@ -14,11 +13,9 @@ public class Appointment {
     private String appointmentStatus;
     private String notes;
 
-    // Default constructor
     public Appointment() {
     }
 
-    // Parameterized constructor
     public Appointment(int appointmentId, int patientId, int dentistId,
                        LocalDate appointmentDate, LocalTime appointmentTime,
                        String appointmentStatus, String notes) {
@@ -31,7 +28,6 @@ public class Appointment {
         this.notes = notes;
     }
 
-    // Getters and Setters
     public int getAppointmentId() {
         return appointmentId;
     }

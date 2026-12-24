@@ -1,4 +1,3 @@
-
 package com.dentalclinic.model;
 
 import java.math.BigDecimal;
@@ -11,11 +10,9 @@ public class AppointmentService {
     private int quantity;
     private BigDecimal servicePrice;
 
-    // Default constructor
     public AppointmentService() {
     }
 
-    // Parameterized constructor
     public AppointmentService(int appointmentServiceId, int appointmentId,
                               int serviceId, int quantity,
                               BigDecimal servicePrice) {
@@ -26,7 +23,6 @@ public class AppointmentService {
         this.servicePrice = servicePrice;
     }
 
-    // Getters and Setters
     public int getAppointmentServiceId() {
         return appointmentServiceId;
     }

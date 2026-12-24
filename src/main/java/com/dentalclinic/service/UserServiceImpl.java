@@ -12,18 +12,15 @@ public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
 
-    // Constructor
     public UserServiceImpl(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
-    // 1. GET ALL USERS
     @Override
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
 
-    // 2. GET USER BY ID
     @Override
     public Optional<User> getUserById(int userId) {
 
@@ -34,7 +31,6 @@ public class UserServiceImpl implements UserService {
         return userRepository.findById(userId);
     }
 
-    // 3. GET USER BY USERNAME
     @Override
     public Optional<User> getUserByUsername(String username) {
 
@@ -45,7 +41,6 @@ public class UserServiceImpl implements UserService {
         return userRepository.findByUsername(username.trim());
     }
 
-    // 4. REGISTER USER
     @Override
     public boolean registerUser(User user) {
 
@@ -90,7 +85,6 @@ public class UserServiceImpl implements UserService {
             return false;
         }
 
-        // Hash password before saving
         String hashedPassword = BCrypt.hashpw(
                 user.getPassword(),
                 BCrypt.gensalt(12)
@@ -104,7 +98,6 @@ public class UserServiceImpl implements UserService {
         return userRepository.save(user);
     }
 
-    // 5. UPDATE USER
     @Override
     public boolean updateUser(User user) {
 
@@ -133,7 +126,6 @@ public class UserServiceImpl implements UserService {
             return false;
         }
 
-        // Check whether the user exists
         Optional<User> existingUser =
                 userRepository.findById(user.getUserId());
 
@@ -141,7 +133,6 @@ public class UserServiceImpl implements UserService {
             return false;
         }
 
-        // Prevent duplicate usernames
         Optional<User> usernameOwner =
                 userRepository.findByUsername(user.getUsername().trim());
 
@@ -150,9 +141,7 @@ public class UserServiceImpl implements UserService {
             return false;
         }
 
-        // Preserve the existing hashed password
         user.setPassword(existingUser.get().getPassword());
-
         user.setFullName(user.getFullName().trim());
         user.setUsername(user.getUsername().trim());
         user.setEmail(user.getEmail().trim());
@@ -160,10 +149,8 @@ public class UserServiceImpl implements UserService {
         return userRepository.update(user);
     }
 
-    // 6. DELETE USER
     @Override
     public boolean deleteUser(int userId) {
-
         if (userId <= 0) {
             return false;
         }
@@ -175,7 +162,6 @@ public class UserServiceImpl implements UserService {
         return userRepository.delete(userId);
     }
 
-    // 7. LOGIN
     @Override
     public Optional<User> login(
             String username,
@@ -195,12 +181,10 @@ public class UserServiceImpl implements UserService {
 
         User user = userOptional.get();
 
-        // Only active accounts can log in
         if (!"Active".equals(user.getStatus())) {
             return Optional.empty();
         }
 
-        // Verify hashed password
         try {
             if (BCrypt.checkpw(password, user.getPassword())) {
                 return Optional.of(user);
@@ -213,7 +197,6 @@ public class UserServiceImpl implements UserService {
         return Optional.empty();
     }
 
-    // 8. CHANGE PASSWORD
     @Override
     public boolean changePassword(
             int userId,
@@ -241,7 +224,6 @@ public class UserServiceImpl implements UserService {
 
         User user = userOptional.get();
 
-        // Verify old password
         try {
             if (!BCrypt.checkpw(oldPassword, user.getPassword())) {
                 return false;
@@ -250,7 +232,6 @@ public class UserServiceImpl implements UserService {
             return false;
         }
 
-        // Hash new password
         String newHashedPassword = BCrypt.hashpw(
                 newPassword,
                 BCrypt.gensalt(12)
@@ -261,7 +242,6 @@ public class UserServiceImpl implements UserService {
         return userRepository.update(user);
     }
 
-    // 9. EMAIL VALIDATION
     private boolean isValidEmail(String email) {
 
         return email != null &&
@@ -270,7 +250,6 @@ public class UserServiceImpl implements UserService {
                 );
     }
 
-    // 10. ROLE VALIDATION
     private boolean isValidRole(String role) {
 
         return "Admin".equals(role) ||
@@ -278,7 +257,6 @@ public class UserServiceImpl implements UserService {
                 "Receptionist".equals(role);
     }
 
-    // 11. STATUS VALIDATION
     private boolean isValidStatus(String status) {
 
         return "Active".equals(status) ||

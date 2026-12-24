@@ -1,4 +1,3 @@
-
 package com.dentalclinic;
 
 import com.dentalclinic.config.DbConnection;
@@ -15,7 +14,6 @@ public class Main {
         System.out.println("       DENTAL CLINIC MANAGEMENT SYSTEM");
         System.out.println("==========================================");
 
-        // 1. DATABASE CONNECTION
         System.out.println("\n===== DATABASE CONNECTION =====");
 
         try (Connection connection = DbConnection.connect()) {
@@ -30,7 +28,6 @@ public class Main {
             return;
         }
 
-        // 2. INITIALIZE REPOSITORIES
         System.out.println("\n===== INITIALIZING REPOSITORIES =====");
 
         UserRepository userRepository =
@@ -70,7 +67,6 @@ public class Main {
         System.out.println("InvoiceRepository initialized.");
         System.out.println("PaymentRepository initialized.");
 
-        // 3. APPLICATION STATUS
         System.out.println("\n===== APPLICATION STATUS =====");
 
         System.out.println("Database: Connected");

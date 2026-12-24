@@ -1,4 +1,3 @@
-
 package com.dentalclinic.model;
 
 import java.time.LocalDate;
@@ -14,11 +13,9 @@ public class Patient {
     private String address;
     private String email;
 
-    // Default Constructor
     public Patient() {
     }
 
-    // Parameterized Constructor
     public Patient(int patientId, String firstName, String lastName,
                    LocalDate birthDate, String gender,
                    String contactNumber, String address,
@@ -34,7 +31,6 @@ public class Patient {
         this.email = email;
     }
 
-    // Getters and Setters
     public int getPatientId() {
         return patientId;
     }
@@ -99,7 +95,6 @@ public class Patient {
         this.email = email;
     }
 
-    // Full Name
     public String getFullName() {
         return firstName + " " + lastName;
     }

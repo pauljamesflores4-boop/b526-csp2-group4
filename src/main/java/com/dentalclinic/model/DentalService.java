@@ -11,11 +11,9 @@ public class DentalService {
     private BigDecimal serviceFee;
     private String status;
 
-    // Default constructor
     public DentalService() {
     }
 
-    // Parameterized constructor
     public DentalService(
             int serviceId,
             String serviceName,
@@ -30,7 +28,6 @@ public class DentalService {
         this.status = status;
     }
 
-    // Getters and Setters
     public int getServiceId() {
         return serviceId;
     }

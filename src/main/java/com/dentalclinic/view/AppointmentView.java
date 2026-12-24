@@ -1,4 +1,143 @@
 package com.dentalclinic.view;
 
+import com.dentalclinic.model.Appointment;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
+import java.util.List;
+import java.util.Scanner;
+
 public class AppointmentView {
+    private final Scanner scanner;
+    public AppointmentView(Scanner scanner) {
+        this.scanner = scanner;
+    }
+
+    public void displayAppointmentMenu() {
+        System.out.println("\n========== APPOINTMENT MANAGEMENT ==========");
+        System.out.println("1. Schedule Appointment");
+        System.out.println("2. View All Appointments");
+        System.out.println("3. Search Appointment by ID");
+        System.out.println("4. Update Appointment");
+        System.out.println("5. Update Appointment Status");
+        System.out.println("6. Cancel Appointment");
+        System.out.println("7. Delete Appointment");
+        System.out.println("0. Back to Dashboard");
+        System.out.println("============================================");
+        System.out.print("Enter your choice: ");
+    }
+
+    public int getMenuChoice() {
+        return readInt();
+    }
+
+    public Appointment getAppointmentDetails() {
+        Appointment appointment = new Appointment();
+
+        System.out.println("\n========== APPOINTMENT INFORMATION ==========");
+
+        System.out.print("Patient ID: ");
+        appointment.setPatientId(readInt());
+
+        System.out.print("Dentist ID: ");
+        appointment.setDentistId(readInt());
+
+        try {
+            System.out.print("Appointment Date (YYYY-MM-DD): ");
+            appointment.setAppointmentDate(
+                    LocalDate.parse(scanner.nextLine())
+            );
+
+            System.out.print("Appointment Time (HH:MM): ");
+            appointment.setAppointmentTime(
+                    LocalTime.parse(scanner.nextLine())
+            );
+
+        } catch (DateTimeParseException e) {
+            System.out.println("Invalid date or time format.");
+            return null;
+        }
+
+        System.out.print("Notes: ");
+        appointment.setNotes(scanner.nextLine());
+
+        appointment.setAppointmentStatus("Scheduled");
+
+        return appointment;
+    }
+
+    public int getAppointmentId() {
+        System.out.print("Enter Appointment ID: ");
+        return readInt();
+    }
+
+    public String getAppointmentStatus() {
+        System.out.println("\nAppointment Status Options:");
+        System.out.println("1. Scheduled");
+        System.out.println("2. Completed");
+        System.out.println("3. Cancelled");
+        System.out.println("4. No Show");
+        System.out.print("Select status: ");
+
+        int choice = readInt();
+
+        switch (choice) {
+            case 1:
+                return "Scheduled";
+            case 2:
+                return "Completed";
+            case 3:
+                return "Cancelled";
+            case 4:
+                return "No Show";
+            default:
+                return null;
+        }
+    }
+
+    public void displayAppointment(Appointment appointment) {
+        if (appointment == null) {
+            System.out.println("\nAppointment not found.");
+            return;
+        }
+
+        System.out.println("\n========== APPOINTMENT DETAILS ==========");
+        System.out.println("Appointment ID: " + appointment.getAppointmentId());
+        System.out.println("Patient ID: " + appointment.getPatientId());
+        System.out.println("Dentist ID: " + appointment.getDentistId());
+        System.out.println("Date: " + appointment.getAppointmentDate());
+        System.out.println("Time: " + appointment.getAppointmentTime());
+        System.out.println("Status: " + appointment.getAppointmentStatus());
+        System.out.println("Notes: " + appointment.getNotes());
+        System.out.println("=========================================");
+    }
+
+    public void displayAllAppointments(List<Appointment> appointments) {
+        if (appointments == null || appointments.isEmpty()) {
+            System.out.println("\nNo appointment records found.");
+            return;
+        }
+
+        System.out.println("\n========== APPOINTMENT LIST ==========");
+
+        for (Appointment appointment : appointments) {
+            displayAppointment(appointment);
+        }
+    }
+
+    public void displaySuccessMessage(String message) {
+        System.out.println("\n" + message);
+    }
+
+    public void displayErrorMessage(String message) {
+        System.out.println("\nError: " + message);
+    }
+
+    private int readInt() {
+        try {
+            return Integer.parseInt(scanner.nextLine());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
 }

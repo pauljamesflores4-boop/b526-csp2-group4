@@ -11,19 +11,15 @@ import java.util.Optional;
 public class PatientServiceImpl implements PatientService {
 
     private final PatientRepository patientRepository;
-
-    // Constructor
     public PatientServiceImpl(PatientRepository patientRepository) {
         this.patientRepository = patientRepository;
     }
 
-    // 1. GET ALL PATIENTS
     @Override
     public List<Patient> getAllPatients() {
         return patientRepository.findAll();
     }
 
-    // 2. GET PATIENT BY ID
     @Override
     public Optional<Patient> getPatientById(int patientId) {
 
@@ -34,7 +30,6 @@ public class PatientServiceImpl implements PatientService {
         return patientRepository.findById(patientId);
     }
 
-    // 3. GET PATIENT BY EMAIL
     @Override
     public Optional<Patient> getPatientByEmail(String email) {
 
@@ -45,7 +40,6 @@ public class PatientServiceImpl implements PatientService {
         return patientRepository.findByEmail(email.trim());
     }
 
-    // 4. REGISTER PATIENT
     @Override
     public boolean registerPatient(Patient patient) {
 
@@ -76,7 +70,6 @@ public class PatientServiceImpl implements PatientService {
             return false;
         }
 
-        // Prevent duplicate email addresses
         if (patientRepository.findByEmail(
                 patient.getEmail().trim()).isPresent()) {
             return false;
@@ -94,7 +87,6 @@ public class PatientServiceImpl implements PatientService {
         return patientRepository.save(patient);
     }
 
-    // 5. UPDATE PATIENT
     @Override
     public boolean updatePatient(Patient patient) {
 
@@ -151,7 +143,6 @@ public class PatientServiceImpl implements PatientService {
         return patientRepository.update(patient);
     }
 
-    // 6. DELETE PATIENT
     @Override
     public boolean deletePatient(int patientId) {
 
@@ -166,7 +157,6 @@ public class PatientServiceImpl implements PatientService {
         return patientRepository.delete(patientId);
     }
 
-    // 7. VALIDATE NAME
     private boolean isValidName(String name) {
 
         return name != null &&
@@ -174,7 +164,6 @@ public class PatientServiceImpl implements PatientService {
                 name.trim().length() <= 50;
     }
 
-    // 8. VALIDATE GENDER
     private boolean isValidGender(String gender) {
 
         return "Male".equals(gender) ||
@@ -182,10 +171,7 @@ public class PatientServiceImpl implements PatientService {
                 "Other".equals(gender);
     }
 
-    // 9. VALIDATE EMAIL
     private boolean isValidEmail(String email) {
-
-        // Email is optional in the patient ERD
         if (email == null || email.isBlank()) {
             return true;
         }

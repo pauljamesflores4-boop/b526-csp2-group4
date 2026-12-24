@@ -11,19 +11,16 @@ public class DentalServiceImpl implements DentalServiceStruct {
 
     private final DentalServiceRepository dentalServiceRepository;
 
-    // Constructor
     public DentalServiceImpl(
             DentalServiceRepository dentalServiceRepository) {
         this.dentalServiceRepository = dentalServiceRepository;
     }
 
-    // 1. GET ALL DENTAL SERVICES
     @Override
     public List<DentalService> getAllDentalServices() {
         return dentalServiceRepository.findAll();
     }
 
-    // 2. GET DENTAL SERVICE BY ID
     @Override
     public Optional<DentalService> getDentalServiceById(int serviceId) {
 
@@ -34,7 +31,6 @@ public class DentalServiceImpl implements DentalServiceStruct {
         return dentalServiceRepository.findById(serviceId);
     }
 
-    // 3. GET DENTAL SERVICES BY STATUS
     @Override
     public List<DentalService> getDentalServicesByStatus(String status) {
 
@@ -45,7 +41,6 @@ public class DentalServiceImpl implements DentalServiceStruct {
         return dentalServiceRepository.findByStatus(status);
     }
 
-    // 4. SEARCH DENTAL SERVICES BY NAME
     @Override
     public List<DentalService> searchDentalServicesByName(String name) {
 
@@ -59,7 +54,6 @@ public class DentalServiceImpl implements DentalServiceStruct {
         return service.map(List::of).orElseGet(List::of);
     }
 
-    // 5. ADD DENTAL SERVICE
     @Override
     public boolean addDentalService(DentalService dentalService) {
 
@@ -68,33 +62,26 @@ public class DentalServiceImpl implements DentalServiceStruct {
         }
 
         String serviceName = dentalService.getServiceName().trim();
-
-        // Prevent duplicate service names
         if (dentalServiceRepository.findByName(serviceName).isPresent()) {
             return false;
         }
-
         dentalService.setServiceName(serviceName);
         dentalService.setDescription(
                 dentalService.getDescription() == null
                         ? null
                         : dentalService.getDescription().trim()
         );
-
         return dentalServiceRepository.save(dentalService);
     }
 
-    // 6. UPDATE DENTAL SERVICE
     @Override
     public boolean updateDentalService(DentalService dentalService) {
-
         if (dentalService == null ||
                 dentalService.getServiceId() <= 0 ||
                 !isValidDentalService(dentalService)) {
             return false;
         }
 
-        // Check if service exists
         if (dentalServiceRepository.findById(
                 dentalService.getServiceId()).isEmpty()) {
             return false;
@@ -102,10 +89,8 @@ public class DentalServiceImpl implements DentalServiceStruct {
 
         String serviceName = dentalService.getServiceName().trim();
 
-        // Prevent duplicate names, excluding the current service
         Optional<DentalService> existingService =
                 dentalServiceRepository.findByName(serviceName);
-
         if (existingService.isPresent() &&
                 existingService.get().getServiceId()
                         != dentalService.getServiceId()) {
@@ -122,10 +107,8 @@ public class DentalServiceImpl implements DentalServiceStruct {
         return dentalServiceRepository.update(dentalService);
     }
 
-    // 7. DELETE DENTAL SERVICE
     @Override
     public boolean deleteDentalService(int serviceId) {
-
         if (serviceId <= 0) {
             return false;
         }
@@ -133,13 +116,10 @@ public class DentalServiceImpl implements DentalServiceStruct {
         if (dentalServiceRepository.findById(serviceId).isEmpty()) {
             return false;
         }
-
         return dentalServiceRepository.delete(serviceId);
     }
 
-    // 8. VALIDATE DENTAL SERVICE
     private boolean isValidDentalService(DentalService dentalService) {
-
         if (dentalService == null) {
             return false;
         }
@@ -154,11 +134,9 @@ public class DentalServiceImpl implements DentalServiceStruct {
                 dentalService.getServiceFee().signum() < 0) {
             return false;
         }
-
         return isValidStatus(dentalService.getStatus());
     }
 
-    // 9. VALIDATE SERVICE STATUS
     private boolean isValidStatus(String status) {
 
         return "Available".equals(status) ||

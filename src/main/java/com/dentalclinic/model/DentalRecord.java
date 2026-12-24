@@ -15,11 +15,9 @@ public class DentalRecord {
     private String treatmentNotes;
     private LocalDate recordDate;
 
-    // Default constructor
     public DentalRecord() {
     }
 
-    // Parameterized constructor
     public DentalRecord(int recordId, int patientId, int dentistId,
                         int appointmentId, String toothNumber,
                         String diagnosis, String prescription,
@@ -35,7 +33,6 @@ public class DentalRecord {
         this.recordDate = recordDate;
     }
 
-    // Getters and Setters
     public int getRecordId() {
         return recordId;
     }

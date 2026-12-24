@@ -1,4 +1,3 @@
-
 package com.dentalclinic.model;
 
 public class Dentist {
@@ -9,11 +8,9 @@ public class Dentist {
     private String licenseNumber;
     private String availability;
 
-    // Default Constructor
     public Dentist() {
     }
 
-    // Parameterized Constructor
     public Dentist(int dentistId, int userId,
                    String specialization,
                    String licenseNumber,
@@ -26,7 +23,6 @@ public class Dentist {
         this.availability = availability;
     }
 
-    // Getters and Setters
     public int getDentistId() {
         return dentistId;
     }

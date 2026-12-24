@@ -1,4 +1,3 @@
-
 package com.dentalclinic.model;
 
 import java.math.BigDecimal;
@@ -13,11 +12,9 @@ public class Payment {
     private String paymentMethod;
     private String referenceNumber;
 
-    // Default constructor
     public Payment() {
     }
 
-    // Parameterized constructor
     public Payment(int paymentId, int invoiceId,
                    LocalDate paymentDate, BigDecimal amountPaid,
                    String paymentMethod, String referenceNumber) {
@@ -29,7 +26,6 @@ public class Payment {
         this.referenceNumber = referenceNumber;
     }
 
-    // Getters and Setters
     public int getPaymentId() {
         return paymentId;
     }
