@@ -1,4 +1,3 @@
-
 package com.dentalclinic.repository;
 
 import com.dentalclinic.config.DbConnection;
@@ -13,7 +12,6 @@ import java.util.Optional;
 
 public class AppointmentRepositoryImpl implements AppointmentRepository {
 
-    // 1. FIND ALL APPOINTMENTS
     @Override
     public List<Appointment> findAll() {
 
@@ -39,7 +37,6 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
         return appointments;
     }
 
-    // 2. FIND APPOINTMENT BY ID
     @Override
     public Optional<Appointment> findById(int appointmentId) {
 
@@ -69,7 +66,6 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
         return Optional.empty();
     }
 
-    // 3. FIND APPOINTMENTS BY PATIENT ID
     @Override
     public List<Appointment> findByPatientId(int patientId) {
 
@@ -102,7 +98,6 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
         return appointments;
     }
 
-    // 4. FIND APPOINTMENTS BY DENTIST ID
     @Override
     public List<Appointment> findByDentistId(int dentistId) {
 
@@ -135,7 +130,6 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
         return appointments;
     }
 
-    // 5. FIND APPOINTMENTS BY DATE
     @Override
     public List<Appointment> findByDate(LocalDate appointmentDate) {
 
@@ -168,7 +162,6 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
         return appointments;
     }
 
-    // 6. SAVE APPOINTMENT
     @Override
     public boolean save(Appointment appointment) {
 
@@ -198,7 +191,6 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
         return false;
     }
 
-    // 7. UPDATE APPOINTMENT
     @Override
     public boolean update(Appointment appointment) {
 
@@ -233,7 +225,6 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
         return false;
     }
 
-    // 8. DELETE APPOINTMENT
     @Override
     public boolean delete(int appointmentId) {
 
@@ -256,7 +247,6 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
         return false;
     }
 
-    // 9. MAP RESULT SET TO APPOINTMENT OBJECT
     private Appointment mapResultSetToAppointment(ResultSet resultSet)
             throws SQLException {
 

@@ -16,7 +16,6 @@ import java.util.Optional;
 
 public class PaymentRepositoryImpl implements PaymentRepository {
 
-    // 1. FIND ALL PAYMENTS
     @Override
     public List<Payment> findAll() {
 
@@ -42,7 +41,6 @@ public class PaymentRepositoryImpl implements PaymentRepository {
         return payments;
     }
 
-    // 2. FIND PAYMENT BY ID
     @Override
     public Optional<Payment> findById(int paymentId) {
 
@@ -70,7 +68,6 @@ public class PaymentRepositoryImpl implements PaymentRepository {
         return Optional.empty();
     }
 
-    // 3. FIND PAYMENTS BY INVOICE ID
     @Override
     public List<Payment> findByInvoiceId(int invoiceId) {
 
@@ -101,7 +98,6 @@ public class PaymentRepositoryImpl implements PaymentRepository {
         return payments;
     }
 
-    // 4. FIND PAYMENTS BY DATE
     @Override
     public List<Payment> findByDate(LocalDate paymentDate) {
 
@@ -132,7 +128,6 @@ public class PaymentRepositoryImpl implements PaymentRepository {
         return payments;
     }
 
-    // 5. FIND PAYMENTS BY PAYMENT METHOD
     @Override
     public List<Payment> findByPaymentMethod(String paymentMethod) {
 
@@ -163,7 +158,6 @@ public class PaymentRepositoryImpl implements PaymentRepository {
         return payments;
     }
 
-    // 6. SAVE PAYMENT
     @Override
     public boolean save(Payment payment) {
 
@@ -192,7 +186,6 @@ public class PaymentRepositoryImpl implements PaymentRepository {
         return false;
     }
 
-    // 7. UPDATE PAYMENT
     @Override
     public boolean update(Payment payment) {
 
@@ -225,7 +218,6 @@ public class PaymentRepositoryImpl implements PaymentRepository {
         return false;
     }
 
-    // 8. DELETE PAYMENT
     @Override
     public boolean delete(int paymentId) {
 
@@ -248,7 +240,6 @@ public class PaymentRepositoryImpl implements PaymentRepository {
         return false;
     }
 
-    // 9. MAP RESULT SET TO PAYMENT OBJECT
     private Payment mapResultSetToPayment(ResultSet resultSet)
             throws SQLException {
 

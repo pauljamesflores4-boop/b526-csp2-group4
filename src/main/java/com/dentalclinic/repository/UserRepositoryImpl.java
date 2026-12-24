@@ -1,4 +1,3 @@
-
 package com.dentalclinic.repository;
 
 import com.dentalclinic.config.DbConnection;
@@ -11,7 +10,6 @@ import java.util.Optional;
 
 public class UserRepositoryImpl implements UserRepository {
 
-    // Retrieve all users
     @Override
     public List<User> findAll() {
         List<User> users = new ArrayList<>();
@@ -33,7 +31,6 @@ public class UserRepositoryImpl implements UserRepository {
         return users;
     }
 
-    // Retrieve a user by ID
     @Override
     public Optional<User> findById(int userId) {
         String sql = "SELECT * FROM users WHERE user_id = ?";
@@ -56,7 +53,6 @@ public class UserRepositoryImpl implements UserRepository {
         return Optional.empty();
     }
 
-    // Find a user by username
     @Override
     public Optional<User> findByUsername(String username) {
         String sql = "SELECT * FROM users WHERE username = ?";
@@ -79,7 +75,6 @@ public class UserRepositoryImpl implements UserRepository {
         return Optional.empty();
     }
 
-    // Save a new user
     @Override
     public boolean save(User user) {
         String sql = """
@@ -107,7 +102,6 @@ public class UserRepositoryImpl implements UserRepository {
         return false;
     }
 
-    // Update an existing user
     @Override
     public boolean update(User user) {
         String sql = """
@@ -141,7 +135,6 @@ public class UserRepositoryImpl implements UserRepository {
         return false;
     }
 
-    // Delete a user
     @Override
     public boolean delete(int userId) {
         String sql = "DELETE FROM users WHERE user_id = ?";
@@ -160,7 +153,6 @@ public class UserRepositoryImpl implements UserRepository {
         return false;
     }
 
-    // Convert database records into User objects
     private User mapResultSetToUser(ResultSet resultSet) throws SQLException {
         User user = new User();
 

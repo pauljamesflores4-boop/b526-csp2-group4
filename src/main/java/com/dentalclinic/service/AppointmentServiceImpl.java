@@ -1,4 +1,3 @@
-
 package com.dentalclinic.service;
 
 import com.dentalclinic.model.Appointment;

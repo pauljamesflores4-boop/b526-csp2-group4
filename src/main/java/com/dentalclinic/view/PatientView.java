@@ -10,7 +10,6 @@ public class PatientView {
     public PatientView(Scanner scanner) {
         this.scanner = scanner;
     }
-
     public void displayPatientMenu() {
         System.out.println("\n========== PATIENT MANAGEMENT ==========");
         System.out.println("1. Register New Patient");

@@ -11,7 +11,6 @@ import java.util.Optional;
 
 public class DentalServiceRepositoryImpl implements DentalServiceRepository {
 
-    // 1. FIND ALL DENTAL SERVICES
     @Override
     public List<DentalService> findAll() {
 
@@ -37,7 +36,6 @@ public class DentalServiceRepositoryImpl implements DentalServiceRepository {
         return services;
     }
 
-    // 2. FIND DENTAL SERVICE BY ID
     @Override
     public Optional<DentalService> findById(int serviceId) {
 
@@ -67,7 +65,6 @@ public class DentalServiceRepositoryImpl implements DentalServiceRepository {
         return Optional.empty();
     }
 
-    // 3. FIND DENTAL SERVICES BY STATUS
     @Override
     public List<DentalService> findByStatus(String status) {
 
@@ -98,7 +95,6 @@ public class DentalServiceRepositoryImpl implements DentalServiceRepository {
         return services;
     }
 
-    // 4. FIND DENTAL SERVICE BY NAME
     @Override
     public Optional<DentalService> findByName(String serviceName) {
 
@@ -128,7 +124,6 @@ public class DentalServiceRepositoryImpl implements DentalServiceRepository {
         return Optional.empty();
     }
 
-    // 5. SAVE DENTAL SERVICE
     @Override
     public boolean save(DentalService dentalService) {
 
@@ -155,7 +150,6 @@ public class DentalServiceRepositoryImpl implements DentalServiceRepository {
         return false;
     }
 
-    // 6. UPDATE DENTAL SERVICE
     @Override
     public boolean update(DentalService dentalService) {
 
@@ -186,7 +180,6 @@ public class DentalServiceRepositoryImpl implements DentalServiceRepository {
         return false;
     }
 
-    // 7. DELETE DENTAL SERVICE
     @Override
     public boolean delete(int serviceId) {
 
@@ -209,7 +202,6 @@ public class DentalServiceRepositoryImpl implements DentalServiceRepository {
         return false;
     }
 
-    // 8. MAP RESULT SET TO DENTAL SERVICE OBJECT
     private DentalService mapResultSetToDentalService(ResultSet resultSet)
             throws SQLException {
 

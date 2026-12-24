@@ -1,4 +1,3 @@
-
 package com.dentalclinic.service;
 
 import com.dentalclinic.model.Appointment;
@@ -19,7 +18,6 @@ public class InvoiceServiceImpl implements InvoiceService {
     private final AppointmentRepository appointmentRepository;
     private final AppointmentServiceRepository appointmentServiceRepository;
 
-    // Constructor
     public InvoiceServiceImpl(
             InvoiceRepository invoiceRepository,
             AppointmentRepository appointmentRepository,
@@ -30,13 +28,11 @@ public class InvoiceServiceImpl implements InvoiceService {
         this.appointmentServiceRepository = appointmentServiceRepository;
     }
 
-    // 1. GET ALL INVOICES
     @Override
     public List<Invoice> getAllInvoices() {
         return invoiceRepository.findAll();
     }
 
-    // 2. GET INVOICE BY ID
     @Override
     public Optional<Invoice> getInvoiceById(int invoiceId) {
 
@@ -47,7 +43,6 @@ public class InvoiceServiceImpl implements InvoiceService {
         return invoiceRepository.findById(invoiceId);
     }
 
-    // 3. GET INVOICE BY APPOINTMENT ID
     @Override
     public Optional<Invoice> getInvoiceByAppointmentId(int appointmentId) {
 
@@ -58,7 +53,6 @@ public class InvoiceServiceImpl implements InvoiceService {
         return invoiceRepository.findByAppointmentId(appointmentId);
     }
 
-    // 4. GET INVOICES BY PATIENT ID
     @Override
     public List<Invoice> getInvoicesByPatientId(int patientId) {
 
@@ -69,7 +63,6 @@ public class InvoiceServiceImpl implements InvoiceService {
         return invoiceRepository.findByPatientId(patientId);
     }
 
-    // 5. GET INVOICES BY STATUS
     @Override
     public List<Invoice> getInvoicesByStatus(String invoiceStatus) {
 
@@ -80,7 +73,6 @@ public class InvoiceServiceImpl implements InvoiceService {
         return invoiceRepository.findByStatus(invoiceStatus);
     }
 
-    // 6. GET INVOICES BY DATE
     @Override
     public List<Invoice> getInvoicesByDate(LocalDate invoiceDate) {
 
@@ -91,7 +83,6 @@ public class InvoiceServiceImpl implements InvoiceService {
         return invoiceRepository.findByDate(invoiceDate);
     }
 
-    // 7. GENERATE INVOICE
     @Override
     public boolean generateInvoice(int appointmentId) {
 
@@ -99,7 +90,6 @@ public class InvoiceServiceImpl implements InvoiceService {
             return false;
         }
 
-        // Check if appointment exists
         Optional<Appointment> appointmentOptional =
                 appointmentRepository.findById(appointmentId);
 
@@ -109,17 +99,14 @@ public class InvoiceServiceImpl implements InvoiceService {
 
         Appointment appointment = appointmentOptional.get();
 
-        // Only completed appointments can be invoiced
         if (!"Completed".equals(appointment.getAppointmentStatus())) {
             return false;
         }
 
-        // Prevent duplicate invoices
         if (invoiceRepository.findByAppointmentId(appointmentId).isPresent()) {
             return false;
         }
 
-        // Get services assigned to the appointment
         List<AppointmentService> services =
                 appointmentServiceRepository.findByAppointmentId(appointmentId);
 
@@ -127,7 +114,6 @@ public class InvoiceServiceImpl implements InvoiceService {
             return false;
         }
 
-        // Calculate invoice total
         BigDecimal totalAmount = BigDecimal.ZERO;
 
         for (AppointmentService service : services) {
@@ -148,7 +134,6 @@ public class InvoiceServiceImpl implements InvoiceService {
             return false;
         }
 
-        // Create invoice
         Invoice invoice = new Invoice();
 
         invoice.setAppointmentId(appointment.getAppointmentId());
@@ -160,7 +145,6 @@ public class InvoiceServiceImpl implements InvoiceService {
         return invoiceRepository.save(invoice);
     }
 
-    // 8. UPDATE INVOICE
     @Override
     public boolean updateInvoice(Invoice invoice) {
 
@@ -169,13 +153,11 @@ public class InvoiceServiceImpl implements InvoiceService {
             return false;
         }
 
-        // Check if invoice exists
         if (invoiceRepository.findById(
                 invoice.getInvoiceId()).isEmpty()) {
             return false;
         }
 
-        // Verify appointment
         Optional<Appointment> appointmentOptional =
                 appointmentRepository.findById(
                         invoice.getAppointmentId());
@@ -184,13 +166,11 @@ public class InvoiceServiceImpl implements InvoiceService {
             return false;
         }
 
-        // Verify patient matches appointment
         if (appointmentOptional.get().getPatientId()
                 != invoice.getPatientId()) {
             return false;
         }
 
-        // Prevent duplicate invoice for another appointment
         Optional<Invoice> existingInvoice =
                 invoiceRepository.findByAppointmentId(
                         invoice.getAppointmentId());
@@ -204,7 +184,6 @@ public class InvoiceServiceImpl implements InvoiceService {
         return invoiceRepository.update(invoice);
     }
 
-    // 9. DELETE INVOICE
     @Override
     public boolean deleteInvoice(int invoiceId) {
 
@@ -219,7 +198,6 @@ public class InvoiceServiceImpl implements InvoiceService {
         return invoiceRepository.delete(invoiceId);
     }
 
-    // 10. VALIDATE INVOICE
     private boolean isValidInvoice(Invoice invoice) {
 
         if (invoice == null) {
@@ -243,7 +221,6 @@ public class InvoiceServiceImpl implements InvoiceService {
         return isValidStatus(invoice.getInvoiceStatus());
     }
 
-    // 11. VALIDATE INVOICE STATUS
     private boolean isValidStatus(String status) {
 
         return "Unpaid".equals(status) ||

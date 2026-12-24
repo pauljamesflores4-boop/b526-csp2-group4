@@ -11,7 +11,6 @@ import java.util.Optional;
 
 public class DentistRepositoryImpl implements DentistRepository {
 
-    // 1. FIND ALL DENTISTS
     @Override
     public List<Dentist> findAll() {
 
@@ -38,7 +37,6 @@ public class DentistRepositoryImpl implements DentistRepository {
         return dentists;
     }
 
-    // 2. FIND DENTIST BY ID
     @Override
     public Optional<Dentist> findById(int dentistId) {
 
@@ -69,7 +67,6 @@ public class DentistRepositoryImpl implements DentistRepository {
         return Optional.empty();
     }
 
-    // 3. FIND DENTIST BY USER ID
     @Override
     public Optional<Dentist> findByUserId(int userId) {
 
@@ -100,7 +97,6 @@ public class DentistRepositoryImpl implements DentistRepository {
         return Optional.empty();
     }
 
-    // 4. SAVE DENTIST
     @Override
     public boolean save(Dentist dentist) {
 
@@ -128,7 +124,6 @@ public class DentistRepositoryImpl implements DentistRepository {
         return false;
     }
 
-    // 5. UPDATE DENTIST
     @Override
     public boolean update(Dentist dentist) {
 
@@ -160,7 +155,6 @@ public class DentistRepositoryImpl implements DentistRepository {
         return false;
     }
 
-    // 6. DELETE DENTIST
     @Override
     public boolean delete(int dentistId) {
 
@@ -184,7 +178,6 @@ public class DentistRepositoryImpl implements DentistRepository {
         return false;
     }
 
-    // 7. MAP RESULT SET TO DENTIST OBJECT
     private Dentist mapResultSetToDentist(ResultSet resultSet)
             throws SQLException {
 

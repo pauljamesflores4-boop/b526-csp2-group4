@@ -11,7 +11,6 @@ import java.util.Optional;
 
 public class DentalRecordRepositoryImpl implements DentalRecordRepository {
 
-    // 1. FIND ALL DENTAL RECORDS
     @Override
     public List<DentalRecord> findAll() {
 
@@ -37,7 +36,6 @@ public class DentalRecordRepositoryImpl implements DentalRecordRepository {
         return records;
     }
 
-    // 2. FIND DENTAL RECORD BY ID
     @Override
     public Optional<DentalRecord> findById(int recordId) {
 
@@ -67,7 +65,6 @@ public class DentalRecordRepositoryImpl implements DentalRecordRepository {
         return Optional.empty();
     }
 
-    // 3. FIND DENTAL RECORDS BY PATIENT ID
     @Override
     public List<DentalRecord> findByPatientId(int patientId) {
 
@@ -98,7 +95,6 @@ public class DentalRecordRepositoryImpl implements DentalRecordRepository {
         return records;
     }
 
-    // 4. FIND DENTAL RECORDS BY DENTIST ID
     @Override
     public List<DentalRecord> findByDentistId(int dentistId) {
 
@@ -129,7 +125,6 @@ public class DentalRecordRepositoryImpl implements DentalRecordRepository {
         return records;
     }
 
-    // 5. FIND DENTAL RECORD BY APPOINTMENT ID
     @Override
     public Optional<DentalRecord> findByAppointmentId(int appointmentId) {
 
@@ -159,7 +154,6 @@ public class DentalRecordRepositoryImpl implements DentalRecordRepository {
         return Optional.empty();
     }
 
-    // 6. SAVE DENTAL RECORD
     @Override
     public boolean save(DentalRecord dentalRecord) {
 
@@ -192,7 +186,6 @@ public class DentalRecordRepositoryImpl implements DentalRecordRepository {
         return false;
     }
 
-    // 7. UPDATE DENTAL RECORD
     @Override
     public boolean update(DentalRecord dentalRecord) {
 
@@ -231,7 +224,6 @@ public class DentalRecordRepositoryImpl implements DentalRecordRepository {
         return false;
     }
 
-    // 8. DELETE DENTAL RECORD
     @Override
     public boolean delete(int recordId) {
 
@@ -254,7 +246,6 @@ public class DentalRecordRepositoryImpl implements DentalRecordRepository {
         return false;
     }
 
-    // 9. MAP RESULT SET TO DENTAL RECORD OBJECT
     private DentalRecord mapResultSetToDentalRecord(ResultSet resultSet)
             throws SQLException {
 

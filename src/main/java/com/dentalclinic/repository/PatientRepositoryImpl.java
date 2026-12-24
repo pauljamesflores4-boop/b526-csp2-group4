@@ -1,4 +1,3 @@
-
 package com.dentalclinic.repository;
 
 import com.dentalclinic.config.DbConnection;
@@ -11,7 +10,6 @@ import java.util.Optional;
 
 public class PatientRepositoryImpl implements PatientRepository {
 
-    // Retrieve all patients
     @Override
     public List<Patient> findAll() {
         List<Patient> patients = new ArrayList<>();
@@ -33,7 +31,6 @@ public class PatientRepositoryImpl implements PatientRepository {
         return patients;
     }
 
-    // Retrieve a patient by ID
     @Override
     public Optional<Patient> findById(int patientId) {
         String sql = "SELECT * FROM patients WHERE patient_id = ?";
@@ -56,7 +53,6 @@ public class PatientRepositoryImpl implements PatientRepository {
         return Optional.empty();
     }
 
-    // Search patient by email
     @Override
     public Optional<Patient> findByEmail(String email) {
         String sql = "SELECT * FROM patients WHERE email = ?";
@@ -79,7 +75,6 @@ public class PatientRepositoryImpl implements PatientRepository {
         return Optional.empty();
     }
 
-    // Save a new patient
     @Override
     public boolean save(Patient patient) {
         String sql = """
@@ -109,7 +104,6 @@ public class PatientRepositoryImpl implements PatientRepository {
         return false;
     }
 
-    // Update an existing patient
     @Override
     public boolean update(Patient patient) {
         String sql = """
@@ -145,7 +139,6 @@ public class PatientRepositoryImpl implements PatientRepository {
         return false;
     }
 
-    // Delete a patient
     @Override
     public boolean delete(int patientId) {
         String sql = "DELETE FROM patients WHERE patient_id = ?";
@@ -164,7 +157,6 @@ public class PatientRepositoryImpl implements PatientRepository {
         return false;
     }
 
-    // Convert database records into Patient objects
     private Patient mapResultSetToPatient(ResultSet resultSet)
             throws SQLException {
 

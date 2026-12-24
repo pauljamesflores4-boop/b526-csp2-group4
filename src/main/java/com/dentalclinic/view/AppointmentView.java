@@ -61,7 +61,7 @@ public class AppointmentView {
         System.out.print("Notes: ");
         appointment.setNotes(scanner.nextLine());
 
-        appointment.setAppointmentStatus("Scheduled");
+        appointment.setAppointmentStatus("Pending");
 
         return appointment;
     }
@@ -71,25 +71,31 @@ public class AppointmentView {
         return readInt();
     }
 
+
     public String getAppointmentStatus() {
         System.out.println("\nAppointment Status Options:");
-        System.out.println("1. Scheduled");
-        System.out.println("2. Completed");
-        System.out.println("3. Cancelled");
-        System.out.println("4. No Show");
+        System.out.println("1. Pending");
+        System.out.println("2. Confirmed");
+        System.out.println("3. Checked-In");
+        System.out.println("4. In Progress");
+        System.out.println("5. Completed");
+        System.out.println("6. Cancelled");
         System.out.print("Select status: ");
 
         int choice = readInt();
-
         switch (choice) {
             case 1:
-                return "Scheduled";
+                return "Pending";
             case 2:
-                return "Completed";
+                return "Confirmed";
             case 3:
-                return "Cancelled";
+                return "Checked-In";
             case 4:
-                return "No Show";
+                return "In Progress";
+            case 5:
+                return "Completed";
+            case 6:
+                return "Cancelled";
             default:
                 return null;
         }

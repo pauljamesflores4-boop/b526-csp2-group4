@@ -1,7 +1,6 @@
 package com.dentalclinic.view;
 
 import com.dentalclinic.model.Appointment;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -13,11 +12,9 @@ import java.util.Scanner;
 public class ReportView {
 
     private final Scanner scanner;
-
     public ReportView(Scanner scanner) {
         this.scanner = scanner;
     }
-
     public void displayReportMenu() {
         System.out.println("\n========== REPORTS ==========");
         System.out.println("1. Daily Appointments");
@@ -137,7 +134,6 @@ public class ReportView {
     public void displaySuccessMessage(String message) {
         System.out.println("\n" + message);
     }
-
     public void displayErrorMessage(String message) {
         System.out.println("\nError: " + message);
     }

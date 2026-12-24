@@ -1,4 +1,3 @@
-
 package com.dentalclinic.repository;
 
 import com.dentalclinic.config.DbConnection;
@@ -12,7 +11,6 @@ import java.util.Optional;
 public class AppointmentServiceRepositoryImpl
         implements AppointmentServiceRepository {
 
-    // 1. FIND ALL APPOINTMENT SERVICES
     @Override
     public List<AppointmentService> findAll() {
 
@@ -42,7 +40,6 @@ public class AppointmentServiceRepositoryImpl
         return appointmentServices;
     }
 
-    // 2. FIND APPOINTMENT SERVICE BY ID
     @Override
     public Optional<AppointmentService> findById(
             int appointmentServiceId) {
@@ -74,7 +71,6 @@ public class AppointmentServiceRepositoryImpl
         return Optional.empty();
     }
 
-    // 3. FIND SERVICES BY APPOINTMENT ID
     @Override
     public List<AppointmentService> findByAppointmentId(
             int appointmentId) {
@@ -110,7 +106,6 @@ public class AppointmentServiceRepositoryImpl
         return appointmentServices;
     }
 
-    // 4. FIND APPOINTMENTS BY SERVICE ID
     @Override
     public List<AppointmentService> findByServiceId(int serviceId) {
 
@@ -145,7 +140,6 @@ public class AppointmentServiceRepositoryImpl
         return appointmentServices;
     }
 
-    // 5. SAVE APPOINTMENT SERVICE
     @Override
     public boolean save(AppointmentService appointmentService) {
 
@@ -173,7 +167,6 @@ public class AppointmentServiceRepositoryImpl
         return false;
     }
 
-    // 6. UPDATE APPOINTMENT SERVICE
     @Override
     public boolean update(AppointmentService appointmentService) {
 
@@ -205,7 +198,6 @@ public class AppointmentServiceRepositoryImpl
         return false;
     }
 
-    // 7. DELETE APPOINTMENT SERVICE
     @Override
     public boolean delete(int appointmentServiceId) {
 
@@ -229,7 +221,6 @@ public class AppointmentServiceRepositoryImpl
         return false;
     }
 
-    // 8. MAP RESULT SET TO APPOINTMENT SERVICE OBJECT
     private AppointmentService mapResultSetToAppointmentService(
             ResultSet resultSet) throws SQLException {
 

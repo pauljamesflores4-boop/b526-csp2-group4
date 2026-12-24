@@ -12,7 +12,6 @@ import java.util.Optional;
 
 public class InvoiceRepositoryImpl implements InvoiceRepository {
 
-    // 1. FIND ALL INVOICES
     @Override
     public List<Invoice> findAll() {
 
@@ -38,7 +37,6 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
         return invoices;
     }
 
-    // 2. FIND INVOICE BY ID
     @Override
     public Optional<Invoice> findById(int invoiceId) {
 
@@ -66,7 +64,6 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
         return Optional.empty();
     }
 
-    // 3. FIND INVOICE BY APPOINTMENT ID
     @Override
     public Optional<Invoice> findByAppointmentId(int appointmentId) {
 
@@ -94,7 +91,6 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
         return Optional.empty();
     }
 
-    // 4. FIND INVOICES BY PATIENT ID
     @Override
     public List<Invoice> findByPatientId(int patientId) {
 
@@ -125,7 +121,6 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
         return invoices;
     }
 
-    // 5. FIND INVOICES BY STATUS
     @Override
     public List<Invoice> findByStatus(String invoiceStatus) {
 
@@ -156,7 +151,6 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
         return invoices;
     }
 
-    // 6. FIND INVOICES BY DATE
     @Override
     public List<Invoice> findByDate(LocalDate invoiceDate) {
 
@@ -187,7 +181,6 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
         return invoices;
     }
 
-    // 7. SAVE INVOICE
     @Override
     public boolean save(Invoice invoice) {
 
@@ -216,7 +209,6 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
         return false;
     }
 
-    // 8. UPDATE INVOICE
     @Override
     public boolean update(Invoice invoice) {
 
@@ -249,7 +241,6 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
         return false;
     }
 
-    // 9. DELETE INVOICE
     @Override
     public boolean delete(int invoiceId) {
 
@@ -272,7 +263,6 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
         return false;
     }
 
-    // 10. MAP RESULT SET TO INVOICE OBJECT
     private Invoice mapResultSetToInvoice(ResultSet resultSet)
             throws SQLException {
 
