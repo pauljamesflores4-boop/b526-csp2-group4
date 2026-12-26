@@ -1,4 +1,3 @@
-
 package com.dentalclinic.model;
 
 import java.time.LocalDate;

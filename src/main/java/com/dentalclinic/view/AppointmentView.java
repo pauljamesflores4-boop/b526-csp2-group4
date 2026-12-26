@@ -175,11 +175,9 @@ public class AppointmentView {
     public void displaySuccessMessage(String message) {
         System.out.println("\n" + message);
     }
-
     public void displayErrorMessage(String message) {
         System.out.println("\nError: " + message);
     }
-
     private int readInt() {
         try {
             return Integer.parseInt(scanner.nextLine().trim());

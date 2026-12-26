@@ -1,4 +1,3 @@
-
 package com.dentalclinic.repository;
 
 import com.dentalclinic.model.Payment;

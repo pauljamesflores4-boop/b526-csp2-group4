@@ -105,7 +105,6 @@ public class Main {
         BillingView billingView = new BillingView(scanner);
         ReportView reportView = new ReportView(scanner);
 
-        // 5. INITIALIZE CONTROLLERS
         LoginController loginController =
                 new LoginController(userService, loginView);
 

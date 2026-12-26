@@ -1,4 +1,3 @@
-
 package com.dentalclinic.service;
 
 import com.dentalclinic.model.User;
@@ -192,7 +191,6 @@ public class UserServiceImpl implements UserService {
 
         try {
 
-            // Check whether the stored password is BCrypt
             if (storedPassword.startsWith("$2a$") ||
                     storedPassword.startsWith("$2b$") ||
                     storedPassword.startsWith("$2y$")) {
@@ -203,32 +201,23 @@ public class UserServiceImpl implements UserService {
 
                 return Optional.empty();
             }
-
-            // Legacy plain-text password migration
             if (java.security.MessageDigest.isEqual(
                     password.getBytes(java.nio.charset.StandardCharsets.UTF_8),
                     storedPassword.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
-
                 String hashedPassword = BCrypt.hashpw(
                         password,
                         BCrypt.gensalt(12)
                 );
-
                 user.setPassword(hashedPassword);
-
-                // Save the migrated BCrypt password
                 if (userRepository.update(user)) {
                     return Optional.of(user);
                 }
             }
-
         } catch (IllegalArgumentException e) {
             return Optional.empty();
         }
-
         return Optional.empty();
     }
-
 
     @Override
     public boolean changePassword(
@@ -294,7 +283,6 @@ public class UserServiceImpl implements UserService {
 
         User user = userOptional.get();
 
-        // Restrict this reset to the Dentist test account.
         if (!"dentist01".equals(user.getUsername()) ||
                 !"Dentist".equals(user.getRole())) {
             return false;

@@ -311,7 +311,6 @@ public class AppointmentController {
             appointmentView.displaySuccessMessage(
                     "Appointment status updated successfully!");
 
-            // Refresh the dentist's appointment list.
             List<Appointment> updatedAppointments =
                     appointmentService.getAppointmentsByDentistId(dentistId);
 
