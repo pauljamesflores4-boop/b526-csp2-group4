@@ -14,6 +14,8 @@ public interface PatientRepository {
 
     Optional<Patient> findByEmail(String email);
 
+    List<Patient> findByDentistId(int dentistId);
+
     boolean save(Patient patient);
 
     boolean update(Patient patient);

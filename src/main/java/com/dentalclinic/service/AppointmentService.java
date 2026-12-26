@@ -19,6 +19,14 @@ public interface AppointmentService {
             int appointmentId,
             String appointmentStatus
     );
+
+    boolean updateDentistAppointmentStatus(
+            int appointmentId,
+            int dentistId,
+            String appointmentStatus
+    );
     boolean cancelAppointment(int appointmentId);
     boolean deleteAppointment(int appointmentId);
+
+
 }

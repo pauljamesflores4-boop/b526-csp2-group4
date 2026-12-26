@@ -126,6 +126,144 @@ public class DentalRecordServiceImpl implements DentalRecordService {
         return dentalRecordRepository.delete(recordId);
     }
 
+    @Override
+    public boolean createDentalRecordForDentist(
+            DentalRecord dentalRecord,
+            int dentistId) {
+
+        if (dentistId <= 0 ||
+                dentistRepository.findById(dentistId).isEmpty()) {
+            throw new IllegalArgumentException("Dentist does not exist.");
+        }
+
+        if (dentalRecord == null) {
+            throw new IllegalArgumentException(
+                    "Dental record cannot be null.");
+        }
+
+        if (dentalRecord.getDentistId() != dentistId) {
+            throw new IllegalArgumentException(
+                    "You can only create records under your own dentist account.");
+        }
+
+        validateDentalRecord(dentalRecord);
+
+        if (dentalRecordRepository
+                .findByAppointmentId(dentalRecord.getAppointmentId())
+                .isPresent()) {
+            throw new IllegalArgumentException(
+                    "A dental record already exists for this appointment.");
+        }
+
+        return dentalRecordRepository.saveForDentist(
+                dentalRecord,
+                dentistId
+        );
+    }
+
+    @Override
+    public Optional<DentalRecord> getDentalRecordByIdForDentist(
+            int recordId,
+            int dentistId) {
+
+        if (recordId <= 0 || dentistId <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid dental record ID or dentist ID.");
+        }
+
+        if (dentistRepository.findById(dentistId).isEmpty()) {
+            throw new IllegalArgumentException("Dentist does not exist.");
+        }
+
+        return dentalRecordRepository.findByIdAndDentistId(
+                recordId,
+                dentistId
+        );
+    }
+
+    @Override
+    public boolean updateDentalRecordForDentist(
+            DentalRecord dentalRecord,
+            int dentistId) {
+
+        if (dentalRecord == null) {
+            throw new IllegalArgumentException(
+                    "Dental record cannot be null.");
+        }
+
+        if (dentistId <= 0 ||
+                dentistRepository.findById(dentistId).isEmpty()) {
+            throw new IllegalArgumentException("Dentist does not exist.");
+        }
+
+        if (dentalRecord.getRecordId() <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid dental record ID.");
+        }
+
+        if (dentalRecord.getDentistId() != dentistId) {
+            throw new IllegalArgumentException(
+                    "You can only update your own dental records.");
+        }
+
+        Optional<DentalRecord> currentRecord =
+                dentalRecordRepository.findByIdAndDentistId(
+                        dentalRecord.getRecordId(),
+                        dentistId
+                );
+
+        if (currentRecord.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Dental record does not exist or does not belong to you.");
+        }
+
+        validateDentalRecord(dentalRecord);
+
+        Optional<DentalRecord> existingRecord =
+                dentalRecordRepository.findByAppointmentId(
+                        dentalRecord.getAppointmentId()
+                );
+
+        if (existingRecord.isPresent() &&
+                existingRecord.get().getRecordId()
+                        != dentalRecord.getRecordId()) {
+            throw new IllegalArgumentException(
+                    "Another dental record already uses this appointment.");
+        }
+
+        return dentalRecordRepository.updateForDentist(
+                dentalRecord,
+                dentistId
+        );
+    }
+
+    @Override
+    public boolean deleteDentalRecordForDentist(
+            int recordId,
+            int dentistId) {
+
+        if (recordId <= 0 || dentistId <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid dental record ID or dentist ID.");
+        }
+
+        if (dentistRepository.findById(dentistId).isEmpty()) {
+            throw new IllegalArgumentException("Dentist does not exist.");
+        }
+
+        if (dentalRecordRepository
+                .findByIdAndDentistId(recordId, dentistId)
+                .isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Dental record does not exist or does not belong to you.");
+        }
+
+        return dentalRecordRepository.deleteForDentist(
+                recordId,
+                dentistId
+        );
+    }
+
     private void validateDentalRecord(DentalRecord dentalRecord) {
 
         if (dentalRecord == null) {

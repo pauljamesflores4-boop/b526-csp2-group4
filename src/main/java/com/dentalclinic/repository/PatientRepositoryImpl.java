@@ -76,6 +76,39 @@ public class PatientRepositoryImpl implements PatientRepository {
     }
 
     @Override
+    public List<Patient> findByDentistId(int dentistId) {
+
+        List<Patient> patients = new ArrayList<>();
+
+        String sql = """
+            SELECT DISTINCT p.*
+            FROM patients p
+            INNER JOIN appointments a
+                ON p.patient_id = a.patient_id
+            WHERE a.dentist_id = ?
+            ORDER BY p.patient_id ASC
+            """;
+
+        try (Connection connection = DbConnection.connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, dentistId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                while (resultSet.next()) {
+                    patients.add(mapResultSetToPatient(resultSet));
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return patients;
+    }
+
+    @Override
     public boolean save(Patient patient) {
         String sql = """
                 INSERT INTO patients

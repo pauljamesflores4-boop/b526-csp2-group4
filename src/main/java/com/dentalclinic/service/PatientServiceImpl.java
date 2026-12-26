@@ -41,6 +41,16 @@ public class PatientServiceImpl implements PatientService {
     }
 
     @Override
+    public List<Patient> getPatientsByDentistId(int dentistId) {
+
+        if (dentistId <= 0) {
+            return List.of();
+        }
+
+        return patientRepository.findByDentistId(dentistId);
+    }
+
+    @Override
     public boolean registerPatient(Patient patient) {
 
         if (patient == null) {

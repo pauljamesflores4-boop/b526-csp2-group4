@@ -226,6 +226,35 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
     }
 
     @Override
+    public boolean updateStatusForDentist(
+            int appointmentId,
+            int dentistId,
+            String appointmentStatus) {
+
+        String sql = """
+            UPDATE appointments
+            SET appointment_status = ?
+            WHERE appointment_id = ?
+            AND dentist_id = ?
+            """;
+
+        try (Connection connection = DbConnection.connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, appointmentStatus);
+            statement.setInt(2, appointmentId);
+            statement.setInt(3, dentistId);
+
+            return statement.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    @Override
     public boolean delete(int appointmentId) {
 
         String sql = """

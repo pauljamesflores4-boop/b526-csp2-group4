@@ -165,6 +165,7 @@ public class Main {
                         userController,
                         patientController,
                         dentistController,
+                        dentistService,
                         appointmentController,
                         dentalRecordController,
                         dentalServiceController,
@@ -195,6 +196,7 @@ public class Main {
             UserController userController,
             PatientController patientController,
             DentistController dentistController,
+            DentistService dentistService, // ADD THIS
             AppointmentController appointmentController,
             DentalRecordController dentalRecordController,
             DentalServiceController dentalServiceController,
@@ -252,36 +254,41 @@ public class Main {
                         System.out.println("Invalid menu choice.");
                 }
 
+
             } else if ("Dentist".equals(role)) {
+
+                var dentistOptional =
+                        dentistService.getDentistByUserId(user.getUserId());
+
+                if (dentistOptional.isEmpty()) {
+                    System.out.println(
+                            "Error: No dentist profile found for this account."
+                    );
+                    loggedIn = false;
+                    continue;
+                }
+
+                int dentistId = dentistOptional.get().getDentistId();
 
                 dashboardView.displayDentistMenu();
 
                 int choice = readChoice(scanner);
 
-
                 switch (choice) {
                     case 1:
-                        userController.manageUsers();
+                        appointmentController.viewDentistAppointments(dentistId);
                         break;
 
                     case 2:
-                        dentistController.manageDentists();
+                        patientController.viewDentistPatients(dentistId);
                         break;
 
                     case 3:
-                        dentalServiceController.manageDentalServices();
+                        dentalRecordController.manageDentistDentalRecords(dentistId);
                         break;
 
                     case 4:
-                        reportController.manageReports();
-                        break;
-
-                    case 5:
-                        patientController.managePatients();
-                        break;
-
-                    case 6:
-                        appointmentController.manageAppointments();
+                        appointmentController.updateDentistAppointmentStatus(dentistId);
                         break;
 
                     case 0:
@@ -291,6 +298,7 @@ public class Main {
                     default:
                         System.out.println("Invalid menu choice.");
                 }
+
 
 
             } else if ("Receptionist".equals(role)) {

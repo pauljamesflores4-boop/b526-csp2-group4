@@ -23,4 +23,26 @@ public interface DentalRecordRepository {
     boolean update(DentalRecord dentalRecord);
 
     boolean delete(int recordId);
+
+
+    Optional<DentalRecord> findByIdAndDentistId(
+            int recordId,
+            int dentistId
+    );
+
+    boolean saveForDentist(
+            DentalRecord dentalRecord,
+            int dentistId
+    );
+
+    boolean updateForDentist(
+            DentalRecord dentalRecord,
+            int dentistId
+    );
+
+    boolean deleteForDentist(
+            int recordId,
+            int dentistId
+    );
+
 }

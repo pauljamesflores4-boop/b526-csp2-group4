@@ -136,6 +136,30 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
+    public boolean updatePassword(int userId, String hashedPassword) {
+
+        String sql = """
+            UPDATE users
+            SET password = ?
+            WHERE user_id = ?
+            """;
+
+        try (Connection connection = DbConnection.connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, hashedPassword);
+            statement.setInt(2, userId);
+
+            return statement.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    @Override
     public boolean delete(int userId) {
         String sql = "DELETE FROM users WHERE user_id = ?";
 

@@ -152,6 +152,40 @@ public class AppointmentServiceImpl implements AppointmentService {
     }
 
     @Override
+    public boolean updateDentistAppointmentStatus(
+            int appointmentId,
+            int dentistId,
+            String appointmentStatus) {
+
+        if (appointmentId <= 0 ||
+                dentistId <= 0 ||
+                !isValidStatus(appointmentStatus)) {
+            return false;
+        }
+
+        Optional<Appointment> appointmentOptional =
+                appointmentRepository.findById(appointmentId);
+
+        if (appointmentOptional.isEmpty()) {
+            return false;
+        }
+
+        Appointment appointment = appointmentOptional.get();
+
+        if (appointment.getDentistId() != dentistId) {
+            return false;
+        }
+
+        appointment.setAppointmentStatus(appointmentStatus);
+
+        return appointmentRepository.updateStatusForDentist(
+                appointmentId,
+                dentistId,
+                appointmentStatus
+        );
+    }
+
+    @Override
     public boolean cancelAppointment(int appointmentId) {
 
         if (appointmentId <= 0) {

@@ -275,6 +275,42 @@ public class UserServiceImpl implements UserService {
         return userRepository.update(user);
     }
 
+    @Override
+    public boolean resetPassword(int userId, String newPassword) {
+
+        if (userId <= 0 ||
+                newPassword == null ||
+                newPassword.isBlank() ||
+                newPassword.length() < 8) {
+            return false;
+        }
+
+        Optional<User> userOptional =
+                userRepository.findById(userId);
+
+        if (userOptional.isEmpty()) {
+            return false;
+        }
+
+        User user = userOptional.get();
+
+        // Restrict this reset to the Dentist test account.
+        if (!"dentist01".equals(user.getUsername()) ||
+                !"Dentist".equals(user.getRole())) {
+            return false;
+        }
+
+        String hashedPassword = BCrypt.hashpw(
+                newPassword,
+                BCrypt.gensalt(12)
+        );
+
+        return userRepository.updatePassword(
+                userId,
+                hashedPassword
+        );
+    }
+
     private boolean isValidEmail(String email) {
 
         return email != null &&

@@ -18,5 +18,7 @@ public interface UserRepository {
 
     boolean update(User user);
 
+    boolean updatePassword(int userId, String hashedPassword);
+
     boolean delete(int userId);
 }

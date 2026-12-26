@@ -1,4 +1,3 @@
-
 package com.dentalclinic.repository;
 
 import com.dentalclinic.config.DbConnection;
@@ -114,6 +113,7 @@ public class DentistRepositoryImpl implements DentistRepository {
             statement.setString(2, dentist.getSpecialization());
             statement.setString(3, dentist.getLicenseNumber());
             statement.setString(4, dentist.getAvailability());
+
 
             return statement.executeUpdate() > 0;
 

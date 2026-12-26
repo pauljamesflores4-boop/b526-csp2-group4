@@ -246,6 +246,169 @@ public class DentalRecordRepositoryImpl implements DentalRecordRepository {
         return false;
     }
 
+
+    @Override
+    public Optional<DentalRecord> findByIdAndDentistId(
+            int recordId,
+            int dentistId) {
+
+        String sql = """
+            SELECT * FROM dental_records
+            WHERE record_id = ?
+            AND dentist_id = ?
+            """;
+
+        try (Connection connection = DbConnection.connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, recordId);
+            statement.setInt(2, dentistId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return Optional.of(
+                            mapResultSetToDentalRecord(resultSet)
+                    );
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return Optional.empty();
+    }
+
+    @Override
+    public boolean saveForDentist(
+            DentalRecord dentalRecord,
+            int dentistId) {
+
+        if (dentalRecord.getDentistId() != dentistId) {
+            return false;
+        }
+
+        String sql = """
+            INSERT INTO dental_records
+            (patient_id, dentist_id, appointment_id,
+             tooth_number, diagnosis, prescription,
+             treatment_notes, record_date)
+            SELECT ?, ?, ?, ?, ?, ?, ?, ?
+            WHERE EXISTS (
+                SELECT 1 FROM appointments
+                WHERE appointment_id = ?
+                AND dentist_id = ?
+                AND patient_id = ?
+            )
+            """;
+
+        try (Connection connection = DbConnection.connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, dentalRecord.getPatientId());
+            statement.setInt(2, dentistId);
+            statement.setInt(3, dentalRecord.getAppointmentId());
+            statement.setString(4, dentalRecord.getToothNumber());
+            statement.setString(5, dentalRecord.getDiagnosis());
+            statement.setString(6, dentalRecord.getPrescription());
+            statement.setString(7, dentalRecord.getTreatmentNotes());
+            statement.setDate(8, Date.valueOf(dentalRecord.getRecordDate()));
+
+            statement.setInt(9, dentalRecord.getAppointmentId());
+            statement.setInt(10, dentistId);
+            statement.setInt(11, dentalRecord.getPatientId());
+
+            return statement.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    @Override
+    public boolean updateForDentist(
+            DentalRecord dentalRecord,
+            int dentistId) {
+
+        if (dentalRecord.getDentistId() != dentistId) {
+            return false;
+        }
+
+        String sql = """
+            UPDATE dental_records
+            SET patient_id = ?,
+                appointment_id = ?,
+                tooth_number = ?,
+                diagnosis = ?,
+                prescription = ?,
+                treatment_notes = ?,
+                record_date = ?
+            WHERE record_id = ?
+            AND dentist_id = ?
+            AND EXISTS (
+                SELECT 1 FROM appointments
+                WHERE appointment_id = ?
+                AND dentist_id = ?
+                AND patient_id = ?
+            )
+            """;
+
+        try (Connection connection = DbConnection.connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, dentalRecord.getPatientId());
+            statement.setInt(2, dentalRecord.getAppointmentId());
+            statement.setString(3, dentalRecord.getToothNumber());
+            statement.setString(4, dentalRecord.getDiagnosis());
+            statement.setString(5, dentalRecord.getPrescription());
+            statement.setString(6, dentalRecord.getTreatmentNotes());
+            statement.setDate(7, Date.valueOf(dentalRecord.getRecordDate()));
+
+            statement.setInt(8, dentalRecord.getRecordId());
+            statement.setInt(9, dentistId);
+
+            statement.setInt(10, dentalRecord.getAppointmentId());
+            statement.setInt(11, dentistId);
+            statement.setInt(12, dentalRecord.getPatientId());
+
+            return statement.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    @Override
+    public boolean deleteForDentist(
+            int recordId,
+            int dentistId) {
+
+        String sql = """
+            DELETE FROM dental_records
+            WHERE record_id = ?
+            AND dentist_id = ?
+            """;
+
+        try (Connection connection = DbConnection.connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, recordId);
+            statement.setInt(2, dentistId);
+
+            return statement.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+
     private DentalRecord mapResultSetToDentalRecord(ResultSet resultSet)
             throws SQLException {
 

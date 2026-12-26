@@ -159,9 +159,7 @@ public class AppointmentController {
         Optional<Appointment> existingAppointment =
                 appointmentService.getAppointmentById(appointmentId);
         if (existingAppointment.isEmpty()) {
-            appointmentView.displayErrorMessage(
-                    "Appointment not found."
-            );
+            appointmentView.displayErrorMessage("Appointment not found.");
             return;
         }
 
@@ -235,4 +233,95 @@ public class AppointmentController {
             );
         }
     }
+
+    public void viewDentistAppointments(int dentistId) {
+
+        if (dentistId <= 0) {
+            appointmentView.displayErrorMessage(
+                    "Invalid dentist ID."
+            );
+            return;
+        }
+
+        List<Appointment> appointments =
+                appointmentService.getAppointmentsByDentistId(dentistId);
+
+        appointmentView.displayAllAppointments(appointments);
+    }
+
+    public void updateDentistAppointmentStatus(int dentistId) {
+
+        if (dentistId <= 0) {
+            appointmentView.displayErrorMessage(
+                    "Invalid dentist ID."
+            );
+            return;
+        }
+
+        List<Appointment> appointments =
+                appointmentService.getAppointmentsByDentistId(dentistId);
+
+        appointmentView.displayAllAppointments(appointments);
+
+        int appointmentId = appointmentView.getAppointmentId();
+
+        if (appointmentId <= 0) {
+            appointmentView.displayErrorMessage(
+                    "Invalid appointment ID."
+            );
+            return;
+        }
+
+        Optional<Appointment> appointmentOptional =
+                appointmentService.getAppointmentById(appointmentId);
+
+        if (appointmentOptional.isEmpty()) {
+            appointmentView.displayErrorMessage(
+                    "Appointment not found."
+            );
+            return;
+        }
+
+        Appointment appointment = appointmentOptional.get();
+
+        if (appointment.getDentistId() != dentistId) {
+            appointmentView.displayErrorMessage(
+                    "You are not authorized to update this appointment."
+            );
+            return;
+        }
+
+        String status = appointmentView.getAppointmentStatus();
+
+        if (status == null) {
+            appointmentView.displayErrorMessage(
+                    "Invalid appointment status."
+            );
+            return;
+        }
+
+        boolean success =
+                appointmentService.updateDentistAppointmentStatus(
+                        appointmentId,
+                        dentistId,
+                        status
+                );
+
+        if (success) {
+            appointmentView.displaySuccessMessage(
+                    "Appointment status updated successfully!");
+
+            // Refresh the dentist's appointment list.
+            List<Appointment> updatedAppointments =
+                    appointmentService.getAppointmentsByDentistId(dentistId);
+
+            appointmentView.displayAllAppointments(updatedAppointments);
+
+        } else {
+            appointmentView.displayErrorMessage(
+                    "Failed to update appointment status."
+            );
+        }
+    }
+
 }

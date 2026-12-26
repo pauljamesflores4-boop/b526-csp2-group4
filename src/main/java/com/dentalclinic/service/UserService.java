@@ -19,4 +19,5 @@ public interface UserService {
             String oldPassword,
             String newPassword
     );
+    boolean resetPassword(int userId, String newPassword);
 }

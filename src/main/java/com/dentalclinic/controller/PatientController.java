@@ -61,6 +61,19 @@ public class PatientController {
         } while (choice != 0);
     }
 
+    public void viewDentistPatients(int dentistId) {
+
+        if (dentistId <= 0) {
+            patientView.displayErrorMessage("Invalid dentist ID.");
+            return;
+        }
+
+        List<Patient> patients =
+                patientService.getPatientsByDentistId(dentistId);
+
+        patientView.displayAllPatients(patients);
+    }
+
     private void registerPatient() {
 
         Patient patient = patientView.getPatientDetails();

@@ -23,5 +23,11 @@ public interface AppointmentRepository {
 
     boolean update(Appointment appointment);
 
+    boolean updateStatusForDentist(
+            int appointmentId,
+            int dentistId,
+            String appointmentStatus
+    );
+
     boolean delete(int appointmentId);
 }

@@ -26,6 +26,18 @@ public class DentalRecordView {
         System.out.print("Enter your choice: ");
     }
 
+    public void displayDentistDentalRecordMenu() {
+        System.out.println("\n========== MY DENTAL RECORDS ==========");
+        System.out.println("1. Create Dental Record");
+        System.out.println("2. View My Dental Records");
+        System.out.println("3. Search My Dental Record");
+        System.out.println("4. Update My Dental Record");
+        System.out.println("5. Delete My Dental Record");
+        System.out.println("0. Back to Dashboard");
+        System.out.println("=======================================");
+        System.out.print("Enter your choice: ");
+    }
+
     public int getMenuChoice() {
         return readInt();
     }
@@ -40,6 +52,40 @@ public class DentalRecordView {
 
         System.out.print("Dentist ID: ");
         record.setDentistId(readInt());
+
+        System.out.print("Appointment ID: ");
+        record.setAppointmentId(readInt());
+
+        System.out.print("Tooth Number: ");
+        record.setToothNumber(scanner.nextLine());
+
+        System.out.print("Diagnosis: ");
+        record.setDiagnosis(scanner.nextLine());
+
+        System.out.print("Prescription: ");
+        record.setPrescription(scanner.nextLine());
+
+        System.out.print("Treatment Notes: ");
+        record.setTreatmentNotes(scanner.nextLine());
+
+        try {
+            System.out.print("Record Date (YYYY-MM-DD): ");
+            record.setRecordDate(LocalDate.parse(scanner.nextLine()));
+        } catch (DateTimeParseException e) {
+            System.out.println("Invalid date format.");
+            return null;
+        }
+
+        return record;
+    }
+
+    public DentalRecord getDentistDentalRecordDetails() {
+        DentalRecord record = new DentalRecord();
+
+        System.out.println("\n========== DENTAL RECORD INFORMATION ==========");
+
+        System.out.print("Patient ID: ");
+        record.setPatientId(readInt());
 
         System.out.print("Appointment ID: ");
         record.setAppointmentId(readInt());

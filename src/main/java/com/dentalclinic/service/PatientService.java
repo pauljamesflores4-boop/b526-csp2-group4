@@ -11,6 +11,7 @@ public interface PatientService {
     List<Patient> getAllPatients();
     Optional<Patient> getPatientById(int patientId);
     Optional<Patient> getPatientByEmail(String email);
+    List<Patient> getPatientsByDentistId(int dentistId);
     boolean registerPatient(Patient patient);
     boolean updatePatient(Patient patient);
     boolean deletePatient(int patientId);
