@@ -75,6 +75,13 @@ public class PaymentServiceImpl implements PaymentService {
             return false;
         }
 
+        normalizeReferenceNumber(payment);
+
+        if (isDuplicateReferenceNumber(
+                payment.getReferenceNumber(), 0)) {
+            return false;
+        }
+
         Optional<Invoice> invoiceOptional =
                 invoiceRepository.findById(payment.getInvoiceId());
 
@@ -98,13 +105,11 @@ public class PaymentServiceImpl implements PaymentService {
             return false;
         }
 
-        boolean saved = paymentRepository.save(payment);
+        String newInvoiceStatus =
+                determineInvoiceStatus(invoice, newTotalPaid);
 
-        if (!saved) {
-            return false;
-        }
-
-        return updateInvoiceStatus(invoice, newTotalPaid);
+        return paymentRepository.saveAndUpdateInvoiceStatus(
+                payment, newInvoiceStatus);
     }
 
     @Override
@@ -112,6 +117,14 @@ public class PaymentServiceImpl implements PaymentService {
 
         if (!isValidPayment(payment) ||
                 payment.getPaymentId() <= 0) {
+            return false;
+        }
+
+        normalizeReferenceNumber(payment);
+
+        if (isDuplicateReferenceNumber(
+                payment.getReferenceNumber(),
+                payment.getPaymentId())) {
             return false;
         }
 
@@ -132,7 +145,9 @@ public class PaymentServiceImpl implements PaymentService {
         }
 
         Invoice newInvoice = newInvoiceOptional.get();
+
         BigDecimal totalPaid = BigDecimal.ZERO;
+
         List<Payment> payments =
                 paymentRepository.findByInvoiceId(payment.getInvoiceId());
 
@@ -217,31 +232,71 @@ public class PaymentServiceImpl implements PaymentService {
     }
 
     private BigDecimal calculateTotalPaid(int invoiceId) {
+
         BigDecimal totalPaid = BigDecimal.ZERO;
+
         List<Payment> payments =
                 paymentRepository.findByInvoiceId(invoiceId);
+
         for (Payment payment : payments) {
+
             if (payment.getAmountPaid() != null) {
                 totalPaid = totalPaid.add(payment.getAmountPaid());
             }
         }
+
         return totalPaid;
+    }
+
+    private String determineInvoiceStatus(
+            Invoice invoice, BigDecimal totalPaid) {
+
+        if (totalPaid.compareTo(BigDecimal.ZERO) <= 0) {
+            return "Unpaid";
+        } else if (totalPaid.compareTo(invoice.getTotalAmount()) >= 0) {
+            return "Paid";
+        } else {
+            return "Partially Paid";
+        }
     }
 
     private boolean updateInvoiceStatus(
             Invoice invoice, BigDecimal totalPaid) {
-        if (totalPaid.compareTo(BigDecimal.ZERO) <= 0) {
-            invoice.setInvoiceStatus("Unpaid");
-        } else if (totalPaid.compareTo(invoice.getTotalAmount()) >= 0) {
-            invoice.setInvoiceStatus("Paid");
-        } else {
-            invoice.setInvoiceStatus("Partially Paid");
-        }
+
+        invoice.setInvoiceStatus(
+                determineInvoiceStatus(invoice, totalPaid));
 
         return invoiceRepository.update(invoice);
     }
 
+    private boolean isDuplicateReferenceNumber(
+            String referenceNumber, int excludedPaymentId) {
+
+        if (referenceNumber == null || referenceNumber.isBlank()) {
+            return false;
+        }
+
+        Optional<Payment> existingPayment =
+                paymentRepository.findByReferenceNumber(
+                        referenceNumber.trim());
+
+        return existingPayment.isPresent()
+                && existingPayment.get().getPaymentId() != excludedPaymentId;
+    }
+
+    private void normalizeReferenceNumber(Payment payment) {
+
+        String referenceNumber = payment.getReferenceNumber();
+
+        if (referenceNumber == null || referenceNumber.isBlank()) {
+            payment.setReferenceNumber(null);
+        } else {
+            payment.setReferenceNumber(referenceNumber.trim());
+        }
+    }
+
     private boolean isValidPayment(Payment payment) {
+
         if (payment == null) {
             return false;
         }
@@ -259,10 +314,7 @@ public class PaymentServiceImpl implements PaymentService {
             return false;
         }
 
-        if (payment.getPaymentMethod() == null ||
-                payment.getPaymentMethod().isBlank()) {
-            return false;
-        }
-        return true;
+        return payment.getPaymentMethod() != null
+                && !payment.getPaymentMethod().isBlank();
     }
 }

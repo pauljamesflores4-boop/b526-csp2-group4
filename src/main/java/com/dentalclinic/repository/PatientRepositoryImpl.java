@@ -128,7 +128,8 @@ public class PatientRepositoryImpl implements PatientRepository {
             statement.setString(6, patient.getAddress());
             statement.setString(7, patient.getEmail());
 
-            return statement.executeUpdate() > 0;
+            statement.executeUpdate();
+            return true;
 
         } catch (SQLException e) {
             e.printStackTrace();

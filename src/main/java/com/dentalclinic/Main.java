@@ -14,24 +14,35 @@ public class Main {
 
     public static void main(String[] args) {
 
+        String cyan = "\u001B[36m";
+        String green = "\u001B[32m";
+        String reset = "\u001B[0m";
+        String yellow = "\u001B[33m";
+        String blue = "\u001B[34m";
+        String red = "\u001B[31m";
+        String violet = "\u001B[35m";
+
+        String line = "=".repeat(57);
+
+        System.out.println();
+        System.out.println(yellow + "                  W E L C O M E   T O . . ." + reset);
+        System.out.println(violet + line + reset);
+
+        System.out.println(yellow);
+        System.out.println("  ______    _        ___     _     _    ___     ______   ");
+        System.out.println(" / _____|  | |      |_ _|   | \\   | |  |_ _|   / _____|  ");
+        System.out.println("| |        | |       | |    |   \\ | |   | |   | |        ");
+        System.out.println("| |____    | |___    | |    |  | \\  |   | |   | |_____    ");
+        System.out.println(" \\______|  |_____|  |___|   | _|  \\_|  |___|   \\______|  ");
+
+        System.out.println(yellow);
+        System.out.println(yellow + "             APPOINTMENT & PATIENT RECORD");
+        System.out.println(yellow + "                 MANAGEMENT SYSTEM");
+
+        System.out.println(reset);
+        System.out.println(violet + line + reset);
+
         Scanner scanner = new Scanner(System.in);
-
-        System.out.println("==========================================");
-        System.out.println("       DENTAL CLINIC MANAGEMENT SYSTEM");
-        System.out.println("==========================================");
-
-        System.out.println("\nChecking database connection...");
-
-        try (Connection connection = DbConnection.connect()) {
-            System.out.println("Database connected successfully!");
-            System.out.println("Database: " + connection.getCatalog());
-
-        } catch (SQLException e) {
-            System.out.println("Database connection failed!");
-            System.out.println("Error: " + e.getMessage());
-            scanner.close();
-            return;
-        }
 
         UserRepository userRepository = new UserRepositoryImpl();
         PatientRepository patientRepository = new PatientRepositoryImpl();
@@ -69,6 +80,13 @@ public class Main {
 
         DentalServiceStruct dentalServiceService =
                 new DentalServiceImpl(dentalServiceRepository);
+
+        ServiceAssignmentService serviceAssignmentService =
+                new ServiceAssignmentServiceImpl(
+                        appointmentRepository,
+                        appointmentServiceRepository,
+                        dentalServiceRepository
+                );
 
         InvoiceService invoiceService =
                 new InvoiceServiceImpl(
@@ -120,7 +138,8 @@ public class Main {
         AppointmentController appointmentController =
                 new AppointmentController(
                         appointmentService,
-                        appointmentView
+                        appointmentView,
+                        serviceAssignmentService
                 );
 
         DentalRecordController dentalRecordController =

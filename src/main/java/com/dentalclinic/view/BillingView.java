@@ -3,11 +3,15 @@ package com.dentalclinic.view;
 import com.dentalclinic.model.Invoice;
 import com.dentalclinic.model.Payment;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+import java.util.ArrayList;
 
 public class BillingView {
 
@@ -47,6 +51,8 @@ public class BillingView {
         System.out.println("2. View All Payments");
         System.out.println("3. View Payments by Invoice ID");
         System.out.println("4. Search Payment by ID");
+        System.out.println("5. Update Payment");
+        System.out.println("6. Delete Payment");
         System.out.println("0. Back");
         System.out.println("========================================");
         System.out.print("Enter your choice: ");
@@ -141,21 +147,45 @@ public class BillingView {
         return readInt();
     }
 
+
     public void displayInvoice(Invoice invoice) {
         if (invoice == null) {
             System.out.println("\nInvoice not found.");
             return;
         }
 
-        System.out.println("\n========== INVOICE DETAILS ==========");
-        System.out.println("Invoice ID: " + invoice.getInvoiceId());
-        System.out.println("Appointment ID: " + invoice.getAppointmentId());
-        System.out.println("Patient ID: " + invoice.getPatientId());
-        System.out.println("Invoice Date: " + invoice.getInvoiceDate());
-        System.out.println("Total Amount: " + invoice.getTotalAmount());
-        System.out.println("Status: " + invoice.getInvoiceStatus());
-        System.out.println("=====================================");
+        List<String[]> rows = new ArrayList<>();
+        BigDecimal amount = invoice.getTotalAmount();
+
+        if (amount == null) {
+            amount = BigDecimal.ZERO;
+        }
+
+        rows.add(new String[]{
+                String.valueOf(invoice.getInvoiceId()),
+                String.valueOf(invoice.getAppointmentId()),
+                String.valueOf(invoice.getPatientId()),
+                String.valueOf(invoice.getInvoiceDate()),
+                "₱" + amount.setScale(2, RoundingMode.HALF_UP).toPlainString(),
+                invoice.getInvoiceStatus()
+        });
+
+        TableFormatter.printTable(
+                "INVOICE DETAILS",
+                new String[]{
+                        "Invoice ID",
+                        "Appointment ID",
+                        "Patient ID",
+                        "Date",
+                        "Amount",
+                        "Status"
+                },
+                rows,
+                new int[]{10, 14, 10, 12, 12, 18}
+        );
     }
+
+
 
     public void displayAllInvoices(List<Invoice> invoices) {
         if (invoices == null || invoices.isEmpty()) {
@@ -163,12 +193,35 @@ public class BillingView {
             return;
         }
 
-        System.out.println("\n========== INVOICE LIST ==========");
-
+        List<String[]> rows = new ArrayList<>();
         for (Invoice invoice : invoices) {
-            displayInvoice(invoice);
+            BigDecimal amount = invoice.getTotalAmount();
+
+            if (amount == null) {
+                amount = BigDecimal.ZERO;
+            }
+
+            rows.add(new String[]{
+                    String.valueOf(invoice.getInvoiceId()),
+                    String.valueOf(invoice.getAppointmentId()),
+                    "₱" + amount.setScale(2, RoundingMode.HALF_UP).toPlainString(),
+                    invoice.getInvoiceStatus()
+            });
         }
+
+        TableFormatter.printTable(
+                "INVOICE LIST",
+                new String[]{
+                        "Invoice ID",
+                        "Appointment ID",
+                        "Amount",
+                        "Status"
+                },
+                rows,
+                new int[]{10, 14, 10, 10}
+        );
     }
+
 
     public void displayPayment(Payment payment) {
         if (payment == null) {
@@ -176,15 +229,39 @@ public class BillingView {
             return;
         }
 
-        System.out.println("\n========== PAYMENT DETAILS ==========");
-        System.out.println("Payment ID: " + payment.getPaymentId());
-        System.out.println("Invoice ID: " + payment.getInvoiceId());
-        System.out.println("Payment Date: " + payment.getPaymentDate());
-        System.out.println("Amount Paid: " + payment.getAmountPaid());
-        System.out.println("Payment Method: " + payment.getPaymentMethod());
-        System.out.println("Reference Number: " + payment.getReferenceNumber());
-        System.out.println("=====================================");
+        List<String[]> rows = new ArrayList<>();
+        BigDecimal amount = payment.getAmountPaid();
+
+        if (amount == null) {
+            amount = BigDecimal.ZERO;
+        }
+
+        rows.add(new String[]{
+                String.valueOf(payment.getPaymentId()),
+                String.valueOf(payment.getInvoiceId()),
+                String.valueOf(payment.getPaymentDate()),
+                "₱" + amount.setScale(2, RoundingMode.HALF_UP).toPlainString(),
+                payment.getPaymentMethod(),
+                payment.getReferenceNumber() == null
+                        ? "N/A"
+                        : payment.getReferenceNumber()
+        });
+
+        TableFormatter.printTable(
+                "PAYMENT DETAILS",
+                new String[]{
+                        "Payment ID",
+                        "Invoice ID",
+                        "Payment Date",
+                        "Amount",
+                        "Method",
+                        "Reference Number"
+                },
+                rows,
+                new int[]{10, 10, 12, 12, 12, 20}
+        );
     }
+
 
     public void displayAllPayments(List<Payment> payments) {
         if (payments == null || payments.isEmpty()) {
@@ -192,12 +269,47 @@ public class BillingView {
             return;
         }
 
-        System.out.println("\n========== PAYMENT LIST ==========");
-
+        BigDecimal total = BigDecimal.ZERO;
+        List<String[]> rows = new ArrayList<>();
         for (Payment payment : payments) {
-            displayPayment(payment);
+            BigDecimal amount = payment.getAmountPaid();
+
+            if (amount == null) {
+                amount = BigDecimal.ZERO;
+            }
+
+            total = total.add(amount);
+
+            rows.add(new String[]{
+                    String.valueOf(payment.getPaymentId()),
+                    String.valueOf(payment.getInvoiceId()),
+                    String.valueOf(payment.getPaymentDate()),
+                    "₱" + amount.setScale(2, RoundingMode.HALF_UP).toPlainString(),
+                    payment.getPaymentMethod(),
+                    payment.getReferenceNumber() == null
+                            ? "N/A"
+                            : payment.getReferenceNumber()
+            });
         }
+
+        TableFormatter.printTable(
+                "PAYMENT LIST",
+                new String[]{
+                        "Payment ID",
+                        "Invoice ID",
+                        "Payment Date",
+                        "Amount",
+                        "Method",
+                        "Reference Number"
+                },
+                rows,
+                new int[]{10, 10, 12, 12, 12, 20}
+        );
+
+        System.out.println("Total Amount Paid: ₱"
+                + total.setScale(2, RoundingMode.HALF_UP).toPlainString());
     }
+
 
     public void displaySuccessMessage(String message) {
         System.out.println("\n" + message);
@@ -213,5 +325,12 @@ public class BillingView {
         } catch (NumberFormatException e) {
             return -1;
         }
+    }
+
+    public boolean confirmAction(String message) {
+        System.out.print(message + " (Y/N): ");
+        String answer = scanner.nextLine().trim();
+
+        return answer.equalsIgnoreCase("Y");
     }
 }

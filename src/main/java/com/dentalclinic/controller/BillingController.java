@@ -1,3 +1,4 @@
+
 package com.dentalclinic.controller;
 
 import com.dentalclinic.model.Invoice;
@@ -10,6 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class BillingController {
+
     private final InvoiceService invoiceService;
     private final PaymentService paymentService;
     private final BillingView billingView;
@@ -22,11 +24,14 @@ public class BillingController {
         this.paymentService = paymentService;
         this.billingView = billingView;
     }
+
     public void manageBilling() {
         int choice;
+
         do {
             billingView.displayBillingMenu();
             choice = billingView.getMenuChoice();
+
             switch (choice) {
                 case 1:
                     manageInvoices();
@@ -44,9 +49,11 @@ public class BillingController {
 
     private void manageInvoices() {
         int choice;
+
         do {
             billingView.displayInvoiceMenu();
             choice = billingView.getMenuChoice();
+
             switch (choice) {
                 case 1:
                     generateInvoice();
@@ -70,11 +77,14 @@ public class BillingController {
 
     private void generateInvoice() {
         int appointmentId = billingView.getAppointmentId();
+
         if (appointmentId <= 0) {
             billingView.displayErrorMessage("Invalid appointment ID.");
             return;
         }
+
         boolean success = invoiceService.generateInvoice(appointmentId);
+
         if (success) {
             billingView.displaySuccessMessage("Invoice generated successfully!");
         } else {
@@ -88,37 +98,42 @@ public class BillingController {
         List<Invoice> invoices = invoiceService.getAllInvoices();
         billingView.displayAllInvoices(invoices);
     }
+
     private void searchInvoice() {
         int invoiceId = billingView.getInvoiceId();
-
 
         if (invoiceId <= 0) {
             billingView.displayErrorMessage("Invalid invoice ID.");
             return;
         }
+
         Optional<Invoice> invoice =
                 invoiceService.getInvoiceById(invoiceId);
 
-
         billingView.displayInvoice(invoice.orElse(null));
     }
+
     private void viewInvoiceByAppointment() {
         int appointmentId = billingView.getAppointmentId();
-
 
         if (appointmentId <= 0) {
             billingView.displayErrorMessage("Invalid appointment ID.");
             return;
         }
+
         Optional<Invoice> invoice =
                 invoiceService.getInvoiceByAppointmentId(appointmentId);
+
         billingView.displayInvoice(invoice.orElse(null));
     }
+
     private void managePayments() {
         int choice;
+
         do {
             billingView.displayPaymentMenu();
             choice = billingView.getMenuChoice();
+
             switch (choice) {
                 case 1:
                     recordPayment();
@@ -132,6 +147,12 @@ public class BillingController {
                 case 4:
                     searchPayment();
                     break;
+                case 5:
+                    updatePayment();
+                    break;
+                case 6:
+                    deletePayment();
+                    break;
                 case 0:
                     break;
                 default:
@@ -139,13 +160,17 @@ public class BillingController {
             }
         } while (choice != 0);
     }
+
     private void recordPayment() {
         Payment payment = billingView.getPaymentDetails();
+
         if (payment == null) {
             billingView.displayErrorMessage("Invalid payment information.");
             return;
         }
+
         boolean success = paymentService.recordPayment(payment);
+
         if (success) {
             billingView.displaySuccessMessage("Payment recorded successfully!");
         } else {
@@ -154,28 +179,115 @@ public class BillingController {
             );
         }
     }
+
     private void viewAllPayments() {
         List<Payment> payments = paymentService.getAllPayments();
         billingView.displayAllPayments(payments);
     }
+
     private void viewPaymentsByInvoice() {
         int invoiceId = billingView.getInvoiceId();
+
         if (invoiceId <= 0) {
             billingView.displayErrorMessage("Invalid invoice ID.");
             return;
         }
+
         List<Payment> payments =
                 paymentService.getPaymentsByInvoiceId(invoiceId);
+
         billingView.displayAllPayments(payments);
     }
+
     private void searchPayment() {
         int paymentId = billingView.getPaymentId();
+
         if (paymentId <= 0) {
             billingView.displayErrorMessage("Invalid payment ID.");
             return;
         }
+
         Optional<Payment> payment =
                 paymentService.getPaymentById(paymentId);
+
         billingView.displayPayment(payment.orElse(null));
+    }
+
+    private void updatePayment() {
+        int paymentId = billingView.getPaymentId();
+
+        if (paymentId <= 0) {
+            billingView.displayErrorMessage("Invalid payment ID.");
+            return;
+        }
+
+        Optional<Payment> existingPayment =
+                paymentService.getPaymentById(paymentId);
+
+        if (existingPayment.isEmpty()) {
+            billingView.displayErrorMessage("Payment not found.");
+            return;
+        }
+
+        billingView.displayPayment(existingPayment.get());
+
+        billingView.displaySuccessMessage(
+                "Enter the updated payment information."
+        );
+
+        Payment updatedPayment = billingView.getPaymentDetails();
+
+        if (updatedPayment == null) {
+            billingView.displayErrorMessage("Invalid payment information.");
+            return;
+        }
+
+        updatedPayment.setPaymentId(paymentId);
+
+        boolean success = paymentService.updatePayment(updatedPayment);
+
+        if (success) {
+            billingView.displaySuccessMessage("Payment updated successfully!");
+        } else {
+            billingView.displayErrorMessage(
+                    "Failed to update payment. Please check the invoice and payment details."
+            );
+        }
+    }
+
+    private void deletePayment() {
+        int paymentId = billingView.getPaymentId();
+
+        if (paymentId <= 0) {
+            billingView.displayErrorMessage("Invalid payment ID.");
+            return;
+        }
+
+        Optional<Payment> existingPayment =
+                paymentService.getPaymentById(paymentId);
+
+        if (existingPayment.isEmpty()) {
+            billingView.displayErrorMessage("Payment not found.");
+            return;
+        }
+
+        billingView.displayPayment(existingPayment.get());
+
+        boolean confirmed = billingView.confirmAction(
+                "Are you sure you want to delete this payment?"
+        );
+
+        if (!confirmed) {
+            billingView.displaySuccessMessage("Payment deletion cancelled.");
+            return;
+        }
+
+        boolean success = paymentService.deletePayment(paymentId);
+
+        if (success) {
+            billingView.displaySuccessMessage("Payment deleted successfully!");
+        } else {
+            billingView.displayErrorMessage("Failed to delete payment.");
+        }
     }
 }

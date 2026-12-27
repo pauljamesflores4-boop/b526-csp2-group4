@@ -157,7 +157,7 @@ public class DentalServiceView {
                         "STATUS"
                 },
                 rows,
-                new int[]{12, 22, 30, 14, 15}
+                new int[]{15, 30, 70, 15, 15}
         );
     }
 

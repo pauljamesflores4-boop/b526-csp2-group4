@@ -9,6 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+import com.dentalclinic.model.DentalService;
+import java.math.BigDecimal;
+
 public class AppointmentView {
 
     private final Scanner scanner;
@@ -26,6 +29,7 @@ public class AppointmentView {
         System.out.println("5. Update Appointment Status");
         System.out.println("6. Cancel Appointment");
         System.out.println("7. Delete Appointment");
+        System.out.println("8. Assign Dental Services to Appointment");
         System.out.println("0. Back to Dashboard");
         System.out.println("============================================");
         System.out.print("Enter your choice: ");
@@ -185,5 +189,57 @@ public class AppointmentView {
             System.out.println("Invalid input. Please enter a valid number.");
             return -1;
         }
+    }
+
+    public int getDentalServiceId() {
+        System.out.print("Enter Dental Service ID: ");
+        return readInt();
+    }
+
+    public int getServiceQuantity() {
+        System.out.print("Enter Quantity: ");
+        return readInt();
+    }
+
+    public void displayAvailableDentalServices(List<DentalService> services) {
+        List<String[]> rows = new ArrayList<>();
+
+        if (services != null) {
+            for (DentalService service : services) {
+                rows.add(new String[]{
+                        String.valueOf(service.getServiceId()),
+                        service.getServiceName(),
+                        service.getDescription(),
+                        String.valueOf(service.getServiceFee()),
+                        service.getStatus()
+                });
+            }
+        }
+
+        TableFormatter.printTable(
+                "AVAILABLE DENTAL SERVICES",
+                new String[]{
+                        "SERVICE ID",
+                        "SERVICE NAME",
+                        "DESCRIPTION",
+                        "SERVICE FEE",
+                        "STATUS"
+                },
+                rows,
+                new int[]{12, 25, 40, 15, 15}
+        );
+    }
+
+    public void displayAssignedService(
+            String serviceName,
+            int quantity,
+            BigDecimal servicePrice
+    ) {
+        System.out.println("\n========== ASSIGNED DENTAL SERVICE ==========");
+        System.out.println("Service: " + serviceName);
+        System.out.println("Quantity: " + quantity);
+        System.out.println("Price per Service: " + servicePrice);
+        System.out.println("Total: " +
+                servicePrice.multiply(BigDecimal.valueOf(quantity)));
     }
 }

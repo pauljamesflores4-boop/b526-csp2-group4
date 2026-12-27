@@ -7,16 +7,23 @@ import com.dentalclinic.view.AppointmentView;
 import java.util.List;
 import java.util.Optional;
 
+import com.dentalclinic.model.DentalService;
+import com.dentalclinic.service.ServiceAssignmentService;
+
 
 public class AppointmentController {
     private final AppointmentService appointmentService;
     private final AppointmentView appointmentView;
+    private final ServiceAssignmentService serviceAssignmentService;
 
     public AppointmentController(
             AppointmentService appointmentService,
-            AppointmentView appointmentView) {
+            AppointmentView appointmentView,
+            ServiceAssignmentService serviceAssignmentService
+    ) {
         this.appointmentService = appointmentService;
         this.appointmentView = appointmentView;
+        this.serviceAssignmentService = serviceAssignmentService;
     }
     public void manageAppointments() {
         int choice;
@@ -44,6 +51,9 @@ public class AppointmentController {
                     break;
                 case 7:
                     deleteAppointment();
+                    break;
+                case 8:
+                    assignDentalService();
                     break;
                 case 0:
                     break;
@@ -230,6 +240,98 @@ public class AppointmentController {
         } else {
             appointmentView.displayErrorMessage(
                     "Failed to delete appointment."
+            );
+        }
+    }
+
+    private void assignDentalService() {
+
+        int appointmentId = appointmentView.getAppointmentId();
+
+        if (appointmentId <= 0) {
+            appointmentView.displayErrorMessage(
+                    "Invalid appointment ID."
+            );
+            return;
+        }
+
+        Optional<Appointment> appointment =
+                appointmentService.getAppointmentById(appointmentId);
+
+        if (appointment.isEmpty()) {
+            appointmentView.displayErrorMessage(
+                    "Appointment not found."
+            );
+            return;
+        }
+
+        List<DentalService> availableServices =
+                serviceAssignmentService.getAvailableDentalServices();
+
+        if (availableServices == null || availableServices.isEmpty()) {
+            appointmentView.displayErrorMessage(
+                    "No available dental services found."
+            );
+            return;
+        }
+
+        appointmentView.displayAvailableDentalServices(availableServices);
+
+        int serviceId = appointmentView.getDentalServiceId();
+
+        if (serviceId <= 0) {
+            appointmentView.displayErrorMessage(
+                    "Invalid dental service ID."
+            );
+            return;
+        }
+
+        DentalService selectedService = null;
+
+        for (DentalService service : availableServices) {
+            if (service.getServiceId() == serviceId) {
+                selectedService = service;
+                break;
+            }
+        }
+
+        if (selectedService == null) {
+            appointmentView.displayErrorMessage(
+                    "Dental service not found or unavailable."
+            );
+            return;
+        }
+
+        int quantity = appointmentView.getServiceQuantity();
+
+        if (quantity <= 0) {
+            appointmentView.displayErrorMessage(
+                    "Quantity must be greater than zero."
+            );
+            return;
+        }
+
+        boolean success =
+                serviceAssignmentService.assignDentalService(
+                        appointmentId,
+                        serviceId,
+                        quantity
+                );
+
+        if (success) {
+            appointmentView.displaySuccessMessage(
+                    "Dental service assigned successfully!"
+            );
+
+            appointmentView.displayAssignedService(
+                    selectedService.getServiceName(),
+                    quantity,
+                    selectedService.getServiceFee()
+            );
+
+        } else {
+            appointmentView.displayErrorMessage(
+                    "Failed to assign dental service. Check the appointment and service details."
             );
         }
     }

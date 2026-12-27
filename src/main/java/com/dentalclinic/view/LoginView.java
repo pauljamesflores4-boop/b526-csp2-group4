@@ -3,6 +3,8 @@ package com.dentalclinic.view;
 import com.dentalclinic.model.User;
 import java.util.Scanner;
 
+import static java.awt.Color.green;
+
 public class LoginView {
     private final Scanner scanner;
     public LoginView(Scanner scanner) {
@@ -11,10 +13,18 @@ public class LoginView {
 
 
     public void displayLoginHeader() {
-        System.out.println("\n==================================");
-        System.out.println("       DENTAL CLINIC SYSTEM");
-        System.out.println("              LOGIN");
-        System.out.println("==================================");
+        String cyan = "\u001B[36m";
+        String green = "\u001B[32m";
+        String reset = "\u001B[0m";
+        String yellow = "\u001B[33m";
+        String blue = "\u001B[34m";
+        String red = "\u001B[31m";
+        String violet = "\u001B[35m";
+
+        System.out.println(violet + "+-------------------------------------------------------+");
+        System.out.println(violet + "|" + blue + "                 DENTAL CLINIC SYSTEM                  " + violet + "|");
+        System.out.println(violet + "|" + blue + "                       LOGIN                           " + violet + "|");
+        System.out.println(violet + "+-------------------------------------------------------+");
     }
 
     public String promptUsername() {

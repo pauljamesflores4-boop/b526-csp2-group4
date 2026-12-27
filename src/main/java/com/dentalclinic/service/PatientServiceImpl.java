@@ -1,3 +1,4 @@
+
 package com.dentalclinic.service;
 
 import com.dentalclinic.model.Patient;
@@ -10,6 +11,7 @@ import java.util.Optional;
 public class PatientServiceImpl implements PatientService {
 
     private final PatientRepository patientRepository;
+
     public PatientServiceImpl(PatientRepository patientRepository) {
         this.patientRepository = patientRepository;
     }
@@ -21,7 +23,6 @@ public class PatientServiceImpl implements PatientService {
 
     @Override
     public Optional<Patient> getPatientById(int patientId) {
-
         if (patientId <= 0) {
             return Optional.empty();
         }
@@ -31,7 +32,6 @@ public class PatientServiceImpl implements PatientService {
 
     @Override
     public Optional<Patient> getPatientByEmail(String email) {
-
         if (email == null || email.isBlank()) {
             return Optional.empty();
         }
@@ -41,7 +41,6 @@ public class PatientServiceImpl implements PatientService {
 
     @Override
     public List<Patient> getPatientsByDentistId(int dentistId) {
-
         if (dentistId <= 0) {
             return List.of();
         }
@@ -166,14 +165,12 @@ public class PatientServiceImpl implements PatientService {
     }
 
     private boolean isValidName(String name) {
-
         return name != null &&
                 !name.isBlank() &&
                 name.trim().length() <= 50;
     }
 
     private boolean isValidGender(String gender) {
-
         return "Male".equals(gender) ||
                 "Female".equals(gender) ||
                 "Other".equals(gender);
