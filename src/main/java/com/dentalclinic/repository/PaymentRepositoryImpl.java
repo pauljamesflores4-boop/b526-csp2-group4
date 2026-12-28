@@ -415,7 +415,9 @@ public class PaymentRepositoryImpl implements PaymentRepository {
                     }
                 }
 
-                // Update the payment.
+
+                int updatedRows;
+
                 try (PreparedStatement statement =
                              connection.prepareStatement(updatePaymentSql)) {
 
@@ -427,7 +429,11 @@ public class PaymentRepositoryImpl implements PaymentRepository {
                     statement.setString(5, payment.getReferenceNumber());
                     statement.setInt(6, payment.getPaymentId());
 
-                    statement.executeUpdate();
+                    updatedRows = statement.executeUpdate();
+                }
+
+                if (updatedRows <= 0) {
+                    throw new SQLException("Payment update failed.");
                 }
 
                 // Recalculate the old and new invoice statuses.
@@ -461,6 +467,7 @@ public class PaymentRepositoryImpl implements PaymentRepository {
         String deletePaymentSql = """
             DELETE FROM payments
             WHERE payment_id = ?
+            AND invoice_id = ?
             """;
 
         try (Connection connection = DbConnection.connect()) {
@@ -477,6 +484,7 @@ public class PaymentRepositoryImpl implements PaymentRepository {
                              connection.prepareStatement(deletePaymentSql)) {
 
                     statement.setInt(1, paymentId);
+                    statement.setInt(2, invoiceId);
                     deletedRows = statement.executeUpdate();
                 }
 

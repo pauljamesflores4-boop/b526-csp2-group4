@@ -1,3 +1,4 @@
+
 package com.dentalclinic.service;
 
 import com.dentalclinic.model.Invoice;
@@ -165,33 +166,10 @@ public class PaymentServiceImpl implements PaymentService {
             return false;
         }
 
-        boolean updated = paymentRepository.update(payment);
-
-        if (!updated) {
-            return false;
-        }
-
-        if (existingPayment.getInvoiceId() != payment.getInvoiceId()) {
-
-            Optional<Invoice> oldInvoiceOptional =
-                    invoiceRepository.findById(
-                            existingPayment.getInvoiceId());
-
-            if (oldInvoiceOptional.isPresent()) {
-
-                Invoice oldInvoice = oldInvoiceOptional.get();
-
-                BigDecimal oldInvoiceTotalPaid =
-                        calculateTotalPaid(oldInvoice.getInvoiceId());
-
-                if (!updateInvoiceStatus(
-                        oldInvoice, oldInvoiceTotalPaid)) {
-                    return false;
-                }
-            }
-        }
-
-        return updateInvoiceStatus(newInvoice, newTotalPaid);
+        return paymentRepository.updateAndRecalculateInvoiceStatuses(
+                payment,
+                existingPayment.getInvoiceId()
+        );
     }
 
     @Override
@@ -210,25 +188,10 @@ public class PaymentServiceImpl implements PaymentService {
 
         Payment payment = paymentOptional.get();
 
-        boolean deleted = paymentRepository.delete(paymentId);
-
-        if (!deleted) {
-            return false;
-        }
-
-        Optional<Invoice> invoiceOptional =
-                invoiceRepository.findById(payment.getInvoiceId());
-
-        if (invoiceOptional.isEmpty()) {
-            return false;
-        }
-
-        Invoice invoice = invoiceOptional.get();
-
-        BigDecimal totalPaid =
-                calculateTotalPaid(invoice.getInvoiceId());
-
-        return updateInvoiceStatus(invoice, totalPaid);
+        return paymentRepository.deleteAndRecalculateInvoiceStatus(
+                paymentId,
+                payment.getInvoiceId()
+        );
     }
 
     private BigDecimal calculateTotalPaid(int invoiceId) {
@@ -258,15 +221,6 @@ public class PaymentServiceImpl implements PaymentService {
         } else {
             return "Partially Paid";
         }
-    }
-
-    private boolean updateInvoiceStatus(
-            Invoice invoice, BigDecimal totalPaid) {
-
-        invoice.setInvoiceStatus(
-                determineInvoiceStatus(invoice, totalPaid));
-
-        return invoiceRepository.update(invoice);
     }
 
     private boolean isDuplicateReferenceNumber(

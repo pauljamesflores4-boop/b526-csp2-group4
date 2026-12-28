@@ -43,7 +43,7 @@ public class PatientView {
         System.out.print("Birth Date (YYYY-MM-DD): ");
         try {
             patient.setBirthDate(
-                    java.time.LocalDate.parse(scanner.nextLine())
+                    java.time.LocalDate.parse(scanner.nextLine().trim())
             );
         } catch (java.time.format.DateTimeParseException e) {
             System.out.println("Invalid date format.");

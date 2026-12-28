@@ -77,27 +77,42 @@ public class ReportView {
         }
     }
 
+
     public void displayAppointmentReport(List<Appointment> appointments) {
+        System.out.println("\n========== APPOINTMENT REPORT ==========");
+
         if (appointments == null || appointments.isEmpty()) {
-            System.out.println("\nNo appointments found for this period.");
+            System.out.println("No appointments found for this period.");
             return;
         }
 
-        System.out.println("\n========== APPOINTMENT REPORT ==========");
+        String[] headers = {
+                "APPOINTMENT ID",
+                "PATIENT ID",
+                "DENTIST ID",
+                "DATE",
+                "TIME",
+                "STATUS"
+        };
+
+        int[] widths = {16, 13, 13, 14, 12, 16};
+
+        List<String[]> rows = new java.util.ArrayList<>();
 
         for (Appointment appointment : appointments) {
-            System.out.println("-----------------------------------------");
-            System.out.println("Appointment ID: " + appointment.getAppointmentId());
-            System.out.println("Patient ID: " + appointment.getPatientId());
-            System.out.println("Dentist ID: " + appointment.getDentistId());
-            System.out.println("Date: " + appointment.getAppointmentDate());
-            System.out.println("Time: " + appointment.getAppointmentTime());
-            System.out.println("Status: " + appointment.getAppointmentStatus());
+            rows.add(new String[]{
+                    String.valueOf(appointment.getAppointmentId()),
+                    String.valueOf(appointment.getPatientId()),
+                    String.valueOf(appointment.getDentistId()),
+                    String.valueOf(appointment.getAppointmentDate()),
+                    String.valueOf(appointment.getAppointmentTime()),
+                    String.valueOf(appointment.getAppointmentStatus())
+            });
         }
 
-        System.out.println("-----------------------------------------");
-        System.out.println("Total Appointments: " + appointments.size());
+        TableFormatter.printTable("APPOINTMENT REPORT", headers, rows, widths);
     }
+
 
     public void displayTotalPatients(int totalPatients) {
         System.out.println("\n========== PATIENT REPORT ==========");

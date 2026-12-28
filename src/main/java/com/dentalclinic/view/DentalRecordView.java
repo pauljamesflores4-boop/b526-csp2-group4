@@ -118,24 +118,34 @@ public class DentalRecordView {
         return readInt();
     }
 
+
     public void displayDentalRecord(DentalRecord record) {
         if (record == null) {
             System.out.println("\nDental record not found.");
             return;
         }
 
-        System.out.println("\n========== DENTAL RECORD DETAILS ==========");
-        System.out.println("Record ID: " + record.getRecordId());
-        System.out.println("Patient ID: " + record.getPatientId());
-        System.out.println("Dentist ID: " + record.getDentistId());
-        System.out.println("Appointment ID: " + record.getAppointmentId());
-        System.out.println("Tooth Number: " + record.getToothNumber());
-        System.out.println("Diagnosis: " + record.getDiagnosis());
-        System.out.println("Prescription: " + record.getPrescription());
-        System.out.println("Treatment Notes: " + record.getTreatmentNotes());
-        System.out.println("Record Date: " + record.getRecordDate());
-        System.out.println("===========================================");
+        System.out.println("\n================================================================");
+        System.out.println("                    DENTAL RECORD DETAILS");
+        System.out.println("================================================================");
+
+        System.out.printf("| %-20s | %-36s |%n", "FIELD", "DETAILS");
+        System.out.println("----------------------------------------------------------------");
+
+        System.out.printf("| %-20s | %-36s |%n", "Record ID", record.getRecordId());
+        System.out.printf("| %-20s | %-36s |%n", "Patient ID", record.getPatientId());
+        System.out.printf("| %-20s | %-36s |%n", "Dentist ID", record.getDentistId());
+        System.out.printf("| %-20s | %-36s |%n", "Appointment ID", record.getAppointmentId());
+        System.out.printf("| %-20s | %-36s |%n", "Tooth Number", record.getToothNumber());
+        System.out.printf("| %-20s | %-36s |%n", "Diagnosis", truncate(record.getDiagnosis(), 36));
+        System.out.printf("| %-20s | %-36s |%n", "Prescription", truncate(record.getPrescription(), 36));
+        System.out.printf("| %-20s | %-36s |%n", "Treatment Notes", truncate(record.getTreatmentNotes(), 36));
+        System.out.printf("| %-20s | %-36s |%n", "Record Date", record.getRecordDate());
+
+        System.out.println("================================================================");
     }
+
+
 
     public void displayAllDentalRecords(List<DentalRecord> records) {
         if (records == null || records.isEmpty()) {
@@ -143,12 +153,40 @@ public class DentalRecordView {
             return;
         }
 
-        System.out.println("\n========== DENTAL RECORD LIST ==========");
+        System.out.println("\n==============================================================================================================================");
+        System.out.println("                                                   DENTAL RECORD LIST");
+        System.out.println("==============================================================================================================================");
+
+        System.out.printf(
+                "| %-10s | %-10s | %-10s | %-14s | %-12s | %-35s | %-12s |%n",
+                "RECORD ID",
+                "PATIENT ID",
+                "DENTIST ID",
+                "APPOINTMENT ID",
+                "TOOTH NO.",
+                "DIAGNOSIS",
+                "RECORD DATE"
+        );
+
+        System.out.println("==============================================================================================================================");
 
         for (DentalRecord record : records) {
-            displayDentalRecord(record);
+            System.out.printf(
+                    "| %-10d | %-10d | %-10d | %-14d | %-12s | %-35s | %-12s |%n",
+                    record.getRecordId(),
+                    record.getPatientId(),
+                    record.getDentistId(),
+                    record.getAppointmentId(),
+                    record.getToothNumber(),
+                    truncate(record.getDiagnosis(), 35),
+                    record.getRecordDate()
+            );
         }
+
+        System.out.println("==============================================================================================================================");
+        System.out.println("Total Records: " + records.size());
     }
+
 
     public void displaySuccessMessage(String message) {
         System.out.println("\n" + message);
@@ -165,4 +203,18 @@ public class DentalRecordView {
             return -1;
         }
     }
+
+
+    private String truncate(String value, int maxLength) {
+        if (value == null) {
+            return "";
+        }
+
+        if (value.length() > maxLength) {
+            return value.substring(0, maxLength - 3) + "...";
+        }
+
+        return value;
+    }
+
 }
