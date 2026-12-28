@@ -104,11 +104,15 @@ public class ReportController {
                 )
         );
     }
+
     private void displayTotalUnpaidBalance() {
-        reportView.displayUnpaidBalance(
+        reportView.displayFinancialSummary(
+                reportService.getTotalInvoicedAmount(),
+                reportService.getTotalPaymentsReceived(),
                 reportService.getTotalUnpaidBalance()
         );
     }
+
     private void displayMostUsedServices() {
         reportView.displayMostUsedServices(
                 reportService.getMostUsedDentalServices()

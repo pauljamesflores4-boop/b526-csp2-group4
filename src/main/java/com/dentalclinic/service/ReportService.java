@@ -91,19 +91,24 @@ public class ReportService {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
+
     public BigDecimal getTotalUnpaidBalance() {
         BigDecimal totalBalance = BigDecimal.ZERO;
+
         List<Invoice> invoices = invoiceRepository.findAll();
+
         for (Invoice invoice : invoices) {
             if (invoice.getTotalAmount() == null) {
                 continue;
             }
+
             BigDecimal totalPaid = paymentRepository
                     .findByInvoiceId(invoice.getInvoiceId())
                     .stream()
                     .map(Payment::getAmountPaid)
                     .filter(amount -> amount != null)
                     .reduce(BigDecimal.ZERO, BigDecimal::add);
+
             BigDecimal balance = invoice.getTotalAmount()
                     .subtract(totalPaid);
 
@@ -111,8 +116,10 @@ public class ReportService {
                 totalBalance = totalBalance.add(balance);
             }
         }
+
         return totalBalance;
     }
+
 
     public Map<String, Integer> getMostUsedDentalServices() {
         Map<String, Integer> serviceUsage = new LinkedHashMap<>();
@@ -153,4 +160,22 @@ public class ReportService {
                 endDate != null &&
                 !startDate.isAfter(endDate);
     }
+
+
+    public BigDecimal getTotalInvoicedAmount() {
+        return invoiceRepository.findAll()
+                .stream()
+                .map(Invoice::getTotalAmount)
+                .filter(amount -> amount != null)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    public BigDecimal getTotalPaymentsReceived() {
+        return paymentRepository.findAll()
+                .stream()
+                .map(Payment::getAmountPaid)
+                .filter(amount -> amount != null)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
 }

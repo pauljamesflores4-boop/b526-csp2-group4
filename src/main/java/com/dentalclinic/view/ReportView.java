@@ -8,6 +8,8 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public class ReportView {
 
@@ -125,26 +127,67 @@ public class ReportView {
                 (totalRevenue == null ? BigDecimal.ZERO : totalRevenue));
     }
 
-    public void displayUnpaidBalance(BigDecimal unpaidBalance) {
-        System.out.println("\n========== UNPAID BALANCE REPORT ==========");
-        System.out.println("Total Unpaid Balance: " +
-                (unpaidBalance == null ? BigDecimal.ZERO : unpaidBalance));
+
+
+    public void displayFinancialSummary(
+            BigDecimal totalInvoiced,
+            BigDecimal totalPayments,
+            BigDecimal unpaidBalance) {
+
+        System.out.println("\n");
+        System.out.println("========================================================");
+        System.out.println("                 FINANCIAL SUMMARY REPORT               ");
+        System.out.println("========================================================");
+        System.out.printf("%-35s %s%n",
+                "Report Date:",
+                LocalDate.now().format(
+                        java.time.format.DateTimeFormatter.ofPattern("MMMM dd, yyyy")));
+        System.out.println("--------------------------------------------------------");
+
+        System.out.printf("%-35s ₱%,.2f%n",
+                "Total Invoiced Amount:", totalInvoiced);
+
+        System.out.printf("%-35s ₱%,.2f%n",
+                "Total Payments Received:", totalPayments);
+
+        System.out.println("--------------------------------------------------------");
+
+        System.out.printf("%-35s ₱%,.2f%n",
+                "TOTAL UNPAID BALANCE:", unpaidBalance);
+
+        System.out.println("========================================================");
     }
+
+
+
 
     public void displayMostUsedServices(Map<String, Integer> services) {
-        System.out.println("\n========== MOST USED DENTAL SERVICES ==========");
+
+        System.out.println("\n");
+        System.out.println("================================================================");
+        System.out.println("                    MOST USED DENTAL SERVICES                   ");
+        System.out.println("================================================================");
 
         if (services == null || services.isEmpty()) {
-            System.out.println("No dental service usage records found.");
-            return;
-        }
+            System.out.println("\n             No dental service usage records found.");
+        } else {
+            System.out.printf("%n%-8s %-38s %15s%n",
+                    "RANK", "DENTAL SERVICE", "TOTAL USAGE");
 
-        for (Map.Entry<String, Integer> entry : services.entrySet()) {
-            System.out.println(
-                    entry.getKey() + " - " + entry.getValue() + " times"
-            );
+            System.out.println("----------------------------------------------------------------");
+
+            int rank = 1;
+
+            for (Map.Entry<String, Integer> entry : services.entrySet()) {
+                System.out.printf("%-8d %-38s %12d units%n",
+                        rank++,
+                        entry.getKey(),
+                        entry.getValue());
+            }
         }
+        System.out.println("================================================================");
     }
+
 
     public void displaySuccessMessage(String message) {
         System.out.println("\n" + message);
