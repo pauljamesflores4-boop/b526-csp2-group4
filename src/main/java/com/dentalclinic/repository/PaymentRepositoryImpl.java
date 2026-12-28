@@ -384,7 +384,6 @@ public class PaymentRepositoryImpl implements PaymentRepository {
             connection.setAutoCommit(false);
 
             try {
-                // Lock both invoices in a consistent order.
                 java.util.Set<Integer> invoiceIds =
                         new java.util.TreeSet<>();
 
@@ -395,7 +394,6 @@ public class PaymentRepositoryImpl implements PaymentRepository {
                     lockInvoice(connection, invoiceId);
                 }
 
-                // Confirm that the payment exists.
                 String lockPaymentSql = """
                     SELECT payment_id
                     FROM payments
@@ -436,7 +434,6 @@ public class PaymentRepositoryImpl implements PaymentRepository {
                     throw new SQLException("Payment update failed.");
                 }
 
-                // Recalculate the old and new invoice statuses.
                 for (int invoiceId : invoiceIds) {
                     recalculateInvoiceStatus(connection, invoiceId);
                 }
@@ -475,7 +472,6 @@ public class PaymentRepositoryImpl implements PaymentRepository {
             connection.setAutoCommit(false);
 
             try {
-                // Lock the invoice before changing its payment records.
                 lockInvoice(connection, invoiceId);
 
                 int deletedRows;
@@ -492,7 +488,6 @@ public class PaymentRepositoryImpl implements PaymentRepository {
                     throw new SQLException("Payment not found.");
                 }
 
-                // Recalculate the invoice after deletion.
                 recalculateInvoiceStatus(connection, invoiceId);
 
                 connection.commit();

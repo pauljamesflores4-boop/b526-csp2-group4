@@ -1,4 +1,3 @@
-
 package com.dentalclinic.controller;
 
 import com.dentalclinic.model.Invoice;
