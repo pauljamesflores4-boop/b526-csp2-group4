@@ -1,4 +1,3 @@
-
 package com.dentalclinic.view;
 
 import com.dentalclinic.model.Appointment;
@@ -31,7 +30,6 @@ public class AppointmentView {
         this.scanner = scanner;
     }
 
-    // ==================== DISPLAY UTILITIES ====================
 
     private void displayHeader(String title) {
         String border = "+" + "-".repeat(BOX_WIDTH - 2) + "+";
@@ -67,7 +65,6 @@ public class AppointmentView {
         displayDivider();
     }
 
-    // ==================== APPOINTMENT MENU ====================
 
     public void displayAppointmentMenu() {
         displayHeader("APPOINTMENT MANAGEMENT");
@@ -88,7 +85,6 @@ public class AppointmentView {
         return readInt();
     }
 
-    // ==================== APPOINTMENT INFORMATION ====================
 
     public Appointment getAppointmentDetails() {
         Appointment appointment = new Appointment();
@@ -132,7 +128,6 @@ public class AppointmentView {
         return readInt();
     }
 
-    // ==================== APPOINTMENT STATUS ====================
 
     public String getAppointmentStatus() {
         displayHeader("APPOINTMENT STATUS");
@@ -169,7 +164,6 @@ public class AppointmentView {
         }
     }
 
-    // ==================== APPOINTMENT DISPLAY ====================
 
     public void displayAppointment(Appointment appointment) {
         if (appointment == null) {
@@ -239,7 +233,6 @@ public class AppointmentView {
         );
     }
 
-    // ==================== DENTAL SERVICE INPUT ====================
 
     public int getDentalServiceId() {
         System.out.print("  Enter Dental Service ID: ");
@@ -251,7 +244,6 @@ public class AppointmentView {
         return readInt();
     }
 
-    // ==================== DENTAL SERVICE DISPLAY ====================
 
     public void displayAvailableDentalServices(
             List<DentalService> services) {

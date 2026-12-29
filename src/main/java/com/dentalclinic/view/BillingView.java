@@ -28,7 +28,6 @@ public class BillingView {
         this.scanner = scanner;
     }
 
-    // ==================== DISPLAY UTILITIES ====================
 
     private void printBlue(String text) {
         System.out.println(ConsoleColors.BLUE + text + ConsoleColors.RESET);
@@ -42,7 +41,6 @@ public class BillingView {
         System.out.print(ConsoleColors.WHITE + text + ConsoleColors.RESET);
     }
 
-    // ==================== BILLING MENU ====================
 
     public void displayBillingMenu() {
         printBlue("\n========== BILLING MANAGEMENT ==========");
@@ -59,7 +57,6 @@ public class BillingView {
         return readInt();
     }
 
-    // ==================== INVOICE MENU ====================
 
     public void displayInvoiceMenu() {
         printBlue("\n========== INVOICE MANAGEMENT ==========");
@@ -74,7 +71,6 @@ public class BillingView {
         printWhitePrompt("Enter your choice: ");
     }
 
-    // ==================== PAYMENT MENU ====================
 
     public void displayPaymentMenu() {
         printBlue("\n========== PAYMENT MANAGEMENT ==========");
@@ -91,7 +87,6 @@ public class BillingView {
         printWhitePrompt("Enter your choice: ");
     }
 
-    // ==================== INVOICE INFORMATION ====================
 
     public Invoice getInvoiceDetails() {
         Invoice invoice = new Invoice();
@@ -130,7 +125,6 @@ public class BillingView {
         return invoice;
     }
 
-    // ==================== PAYMENT INFORMATION ====================
 
     public Payment getPaymentDetails() {
         Payment payment = new Payment();
@@ -169,7 +163,6 @@ public class BillingView {
         return payment;
     }
 
-    // ==================== ID INPUT ====================
 
     public int getInvoiceId() {
         printWhitePrompt("Enter Invoice ID: ");
@@ -186,7 +179,6 @@ public class BillingView {
         return readInt();
     }
 
-    // ==================== INVOICE DISPLAY ====================
 
     public void displayInvoice(Invoice invoice) {
         if (invoice == null) {
@@ -261,7 +253,6 @@ public class BillingView {
         );
     }
 
-    // ==================== PAYMENT DISPLAY ====================
 
     public void displayPayment(Payment payment) {
         if (payment == null) {
@@ -350,7 +341,6 @@ public class BillingView {
                 + total.setScale(2, RoundingMode.HALF_UP).toPlainString());
     }
 
-    // ==================== SYSTEM MESSAGES ====================
 
     public void displaySuccessMessage(String message) {
         printWhite("\n" + message);
@@ -360,7 +350,6 @@ public class BillingView {
         printWhite("\nError: " + message);
     }
 
-    // ==================== INPUT VALIDATION ====================
 
     private int readInt() {
         try {
