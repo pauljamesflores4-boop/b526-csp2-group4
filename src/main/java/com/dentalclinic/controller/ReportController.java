@@ -5,6 +5,7 @@ import com.dentalclinic.view.ReportView;
 import java.time.LocalDate;
 import java.time.YearMonth;
 
+
 public class ReportController {
 
     private final ReportService reportService;
@@ -107,6 +108,7 @@ public class ReportController {
 
     private void displayTotalUnpaidBalance() {
         reportView.displayFinancialSummary(
+                LocalDate.now(),
                 reportService.getTotalInvoicedAmount(),
                 reportService.getTotalPaymentsReceived(),
                 reportService.getTotalUnpaidBalance()

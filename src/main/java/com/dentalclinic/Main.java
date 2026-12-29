@@ -22,25 +22,25 @@ public class Main {
         String red = "\u001B[31m";
         String violet = "\u001B[35m";
 
-        String line = "=".repeat(57);
+        String line = "=".repeat(59);
 
         System.out.println();
         System.out.println(yellow + "                  W E L C O M E   T O . . ." + reset);
-        System.out.println(violet + line + reset);
+        System.out.println(blue + line + reset);
 
         System.out.println(yellow);
-        System.out.println("  ______    _        ___     _     _    ___     ______   ");
-        System.out.println(" / _____|  | |      |_ _|   | \\   | |  |_ _|   / _____|  ");
-        System.out.println("| |        | |       | |    |   \\ | |   | |   | |        ");
-        System.out.println("| |____    | |___    | |    |  | \\  |   | |   | |_____    ");
-        System.out.println(" \\______|  |_____|  |___|   | _|  \\_|  |___|   \\______|  ");
+        System.out.println("   ______    _        ___     _     _    ___     ______   ");
+        System.out.println("  / _____|  | |      |_ _|   | \\   | |  |_ _|   / _____|  ");
+        System.out.println(" | |        | |       | |    |   \\ | |   | |   | |        ");
+        System.out.println(" | |____    | |___    | |    |  | \\  |   | |   | |_____    ");
+        System.out.println("  \\______|  |_____|  |___|   | _|  \\_|  |___|   \\______|  ");
 
         System.out.println(yellow);
-        System.out.println(yellow + "             APPOINTMENT & PATIENT RECORD");
-        System.out.println(yellow + "                 MANAGEMENT SYSTEM");
+        System.out.println(yellow + "              APPOINTMENT & PATIENT RECORD");
+        System.out.println(yellow + "                  MANAGEMENT SYSTEM");
 
         System.out.println(reset);
-        System.out.println(violet + line + reset);
+        System.out.println(blue + line + reset);
 
         Scanner scanner = new Scanner(System.in);
 

@@ -1,3 +1,4 @@
+
 package com.dentalclinic.view;
 
 import com.dentalclinic.model.User;
@@ -8,6 +9,19 @@ import java.util.Scanner;
 
 public class UserView {
 
+    public class ConsoleColors {
+
+        public static final String BLUE = "\u001B[34m";
+        public static final String WHITE = "\u001B[37m";
+        public static final String RESET = "\u001B[0m";
+
+        private ConsoleColors() {
+        }
+    }
+
+    private static final int BOX_WIDTH = 60;
+    private static final int INNER_WIDTH = 58;
+
     private final Scanner scanner;
 
     public UserView(Scanner scanner) {
@@ -15,15 +29,19 @@ public class UserView {
     }
 
     public void displayUserMenu() {
-        System.out.println("\n========== USER ACCOUNT MANAGEMENT ==========");
-        System.out.println("1. Register New User");
-        System.out.println("2. View All Users");
-        System.out.println("3. Search User by ID");
-        System.out.println("4. Update User Information");
-        System.out.println("5. Delete User");
-        System.out.println("0. Back to Dashboard");
-        System.out.println("=============================================");
-        System.out.print("Enter your choice: ");
+        printBorder();
+        printCenteredLine("USER ACCOUNT MANAGEMENT");
+        printBorder();
+
+        printMenuOption(1, "Register New User");
+        printMenuOption(2, "View All Users");
+        printMenuOption(3, "Search User by ID");
+        printMenuOption(4, "Update User Information");
+        printMenuOption(5, "Delete User");
+        printMenuOption(0, "Back to Dashboard");
+
+        printBorder();
+        printWhitePrompt("Enter your choice: ");
     }
 
     public int getMenuChoice() {
@@ -33,37 +51,39 @@ public class UserView {
     public User getUserDetails() {
         User user = new User();
 
-        System.out.println("\n========== USER INFORMATION ==========");
+        printBorder();
+        printCenteredLine("USER INFORMATION");
+        printBorder();
 
-        System.out.print("Full Name: ");
+        printWhitePrompt("Full Name: ");
         user.setFullName(scanner.nextLine());
 
-        System.out.print("Username: ");
+        printWhitePrompt("Username: ");
         user.setUsername(scanner.nextLine());
 
-        System.out.print("Password: ");
+        printWhitePrompt("Password: ");
         user.setPassword(scanner.nextLine());
 
-        System.out.print("Role (Admin/Dentist/Receptionist): ");
+        printWhitePrompt("Role (Admin/Dentist/Receptionist): ");
         user.setRole(scanner.nextLine());
 
-        System.out.print("Email: ");
+        printWhitePrompt("Email: ");
         user.setEmail(scanner.nextLine());
 
-        System.out.print("Status (Active/Inactive): ");
+        printWhitePrompt("Status (Active/Inactive): ");
         user.setStatus(scanner.nextLine());
 
         return user;
     }
 
     public int getUserId() {
-        System.out.print("Enter User ID: ");
+        printWhitePrompt("Enter User ID: ");
         return readInt();
     }
 
     public void displayUser(User user) {
         if (user == null) {
-            System.out.println("\nUser not found.");
+            printWhiteLine("\nUser not found.");
             return;
         }
 
@@ -95,7 +115,7 @@ public class UserView {
 
     public void displayAllUsers(List<User> users) {
         if (users == null || users.isEmpty()) {
-            System.out.println("\nNo user accounts found.");
+            printWhiteLine("\nNo user accounts found.");
             return;
         }
 
@@ -128,11 +148,49 @@ public class UserView {
     }
 
     public void displaySuccessMessage(String message) {
-        System.out.println("\n" + message);
+        printWhiteLine("\n" + message);
     }
 
     public void displayErrorMessage(String message) {
-        System.out.println("\nError: " + message);
+        printWhiteLine("\nError: " + message);
+    }
+
+    private void printBorder() {
+        System.out.println(
+                ConsoleColors.BLUE
+                        + "=".repeat(BOX_WIDTH)
+                        + ConsoleColors.RESET
+        );
+    }
+
+    private void printCenteredLine(String text) {
+        int leftPadding = (INNER_WIDTH - text.length()) / 2;
+
+        System.out.println(
+                ConsoleColors.BLUE
+                        + "|"
+                        + " ".repeat(Math.max(0, leftPadding))
+                        + text
+                        + " ".repeat(Math.max(0, INNER_WIDTH - leftPadding - text.length()))
+                        + "|"
+                        + ConsoleColors.RESET
+        );
+    }
+
+    private void printMenuOption(int number, String description) {
+        System.out.println(
+                ConsoleColors.WHITE
+                        + String.format("| [%-1d] %-51s |", number, description)
+                        + ConsoleColors.RESET
+        );
+    }
+
+    private void printWhitePrompt(String message) {
+        System.out.print(ConsoleColors.WHITE + message + ConsoleColors.RESET);
+    }
+
+    private void printWhiteLine(String message) {
+        System.out.println(ConsoleColors.WHITE + message + ConsoleColors.RESET);
     }
 
     private int readInt() {

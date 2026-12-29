@@ -1,11 +1,25 @@
 package com.dentalclinic.view;
 
 import com.dentalclinic.model.Patient;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class PatientView {
+
+    public class ConsoleColors {
+
+        public static final String BLUE = "\u001B[34m";
+        public static final String WHITE = "\u001B[37m";
+        public static final String RESET = "\u001B[0m";
+
+        private ConsoleColors() {
+        }
+    }
+
+    private static final int BOX_WIDTH = 60;
+    private static final int INNER_WIDTH = BOX_WIDTH - 2;
 
     private final Scanner scanner;
 
@@ -13,16 +27,76 @@ public class PatientView {
         this.scanner = scanner;
     }
 
+    private void printBorder() {
+        System.out.println(
+                ConsoleColors.BLUE
+                        + "+" + "-".repeat(INNER_WIDTH) + "+"
+                        + ConsoleColors.RESET
+        );
+    }
+
+    private void printCenteredLine(String text) {
+        int totalPadding = INNER_WIDTH - text.length();
+        int leftPadding = totalPadding / 2;
+        int rightPadding = totalPadding - leftPadding;
+
+        System.out.println(
+                ConsoleColors.BLUE
+                        + "|"
+                        + " ".repeat(Math.max(0, leftPadding))
+                        + text
+                        + " ".repeat(Math.max(0, rightPadding))
+                        + "|"
+                        + ConsoleColors.RESET
+        );
+    }
+
+    private void printMenuOption(int number, String description) {
+        System.out.println(
+                ConsoleColors.BLUE + "|" + ConsoleColors.RESET
+                        + " "
+                        + ConsoleColors.BLUE + "[" + number + "]"
+                        + ConsoleColors.RESET
+                        + ConsoleColors.WHITE + " " + description
+                        + ConsoleColors.RESET
+                        + " ".repeat(
+                        Math.max(
+                                0,
+                                INNER_WIDTH - description.length() - 6
+                        )
+                )
+                        + ConsoleColors.BLUE + "|" + ConsoleColors.RESET
+        );
+    }
+
+    private void printSectionHeader(String title) {
+        System.out.println();
+
+        printBorder();
+        printCenteredLine(title);
+        printBorder();
+    }
+
+    private void printWhitePrompt(String message) {
+        System.out.print(
+                ConsoleColors.WHITE + message + ConsoleColors.RESET
+        );
+    }
+
     public void displayPatientMenu() {
-        System.out.println("\n========== PATIENT MANAGEMENT ==========");
-        System.out.println("1. Register New Patient");
-        System.out.println("2. View All Patients");
-        System.out.println("3. Search Patient by ID");
-        System.out.println("4. Update Patient Information");
-        System.out.println("5. Delete Patient");
-        System.out.println("0. Back to Dashboard");
-        System.out.println("========================================");
-        System.out.print("Enter your choice: ");
+
+        printSectionHeader("PATIENT MANAGEMENT");
+
+        printMenuOption(1, "Register New Patient");
+        printMenuOption(2, "View All Patients");
+        printMenuOption(3, "Search Patient by ID");
+        printMenuOption(4, "Update Patient Information");
+        printMenuOption(5, "Delete Patient");
+        printMenuOption(0, "Back to Dashboard");
+
+        printBorder();
+
+        printWhitePrompt("Enter your choice: ");
     }
 
     public int getMenuChoice() {
@@ -30,49 +104,60 @@ public class PatientView {
     }
 
     public Patient getPatientDetails() {
+
         Patient patient = new Patient();
 
-        System.out.println("\n========== PATIENT INFORMATION ==========");
+        printSectionHeader("PATIENT INFORMATION");
 
-        System.out.print("First Name: ");
+        printWhitePrompt("First Name: ");
         patient.setFirstName(scanner.nextLine());
 
-        System.out.print("Last Name: ");
+        printWhitePrompt("Last Name: ");
         patient.setLastName(scanner.nextLine());
 
-        System.out.print("Birth Date (YYYY-MM-DD): ");
+        printWhitePrompt("Birth Date (YYYY-MM-DD): ");
+
         try {
             patient.setBirthDate(
                     java.time.LocalDate.parse(scanner.nextLine().trim())
             );
         } catch (java.time.format.DateTimeParseException e) {
-            System.out.println("Invalid date format.");
+            System.out.println(
+                    ConsoleColors.WHITE
+                            + "Invalid date format."
+                            + ConsoleColors.RESET
+            );
             return null;
         }
 
-        System.out.print("Gender (Male/Female/Other): ");
+        printWhitePrompt("Gender (Male/Female/Other): ");
         patient.setGender(scanner.nextLine());
 
-        System.out.print("Contact Number: ");
+        printWhitePrompt("Contact Number: ");
         patient.setContactNumber(scanner.nextLine());
 
-        System.out.print("Address: ");
+        printWhitePrompt("Address: ");
         patient.setAddress(scanner.nextLine());
 
-        System.out.print("Email (optional): ");
+        printWhitePrompt("Email (optional): ");
         patient.setEmail(scanner.nextLine());
 
         return patient;
     }
 
     public int getPatientId() {
-        System.out.print("Enter Patient ID: ");
+        printWhitePrompt("Enter Patient ID: ");
         return readInt();
     }
 
     public void displayPatient(Patient patient) {
+
         if (patient == null) {
-            System.out.println("\nPatient not found.");
+            System.out.println(
+                    ConsoleColors.WHITE
+                            + "\nPatient not found."
+                            + ConsoleColors.RESET
+            );
             return;
         }
 
@@ -100,6 +185,7 @@ public class PatientView {
     }
 
     public void displayAllPatients(List<Patient> patients) {
+
         List<String[]> rows = new ArrayList<>();
 
         if (patients != null) {
@@ -128,11 +214,19 @@ public class PatientView {
     }
 
     public void displaySuccessMessage(String message) {
-        System.out.println("\nSUCCESS: " + message);
+        System.out.println(
+                ConsoleColors.WHITE
+                        + "\nSUCCESS: " + message
+                        + ConsoleColors.RESET
+        );
     }
 
     public void displayErrorMessage(String message) {
-        System.out.println("\nERROR: " + message);
+        System.out.println(
+                ConsoleColors.WHITE
+                        + "\nERROR: " + message
+                        + ConsoleColors.RESET
+        );
     }
 
     private int readInt() {

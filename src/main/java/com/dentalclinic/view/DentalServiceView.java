@@ -9,22 +9,103 @@ import java.util.Scanner;
 
 public class DentalServiceView {
 
+    public class ConsoleColors {
+
+        public static final String BLUE = "\u001B[34m";
+        public static final String WHITE = "\u001B[37m";
+        public static final String RESET = "\u001B[0m";
+
+        private ConsoleColors() {
+        }
+    }
+
+    private static final int BOX_WIDTH = 60;
+    private static final int INNER_WIDTH = BOX_WIDTH - 2;
+
     private final Scanner scanner;
 
     public DentalServiceView(Scanner scanner) {
         this.scanner = scanner;
     }
 
+    private void printBorder() {
+        System.out.println(
+                ConsoleColors.BLUE
+                        + "+" + "-".repeat(INNER_WIDTH) + "+"
+                        + ConsoleColors.RESET
+        );
+    }
+
+    private void printCenteredLine(String text) {
+        int totalPadding = INNER_WIDTH - text.length();
+        int leftPadding = totalPadding / 2;
+        int rightPadding = totalPadding - leftPadding;
+
+        System.out.println(
+                ConsoleColors.BLUE
+                        + "|"
+                        + " ".repeat(Math.max(0, leftPadding))
+                        + text
+                        + " ".repeat(Math.max(0, rightPadding))
+                        + "|"
+                        + ConsoleColors.RESET
+        );
+    }
+
+    private void printWhiteLine(String text) {
+        System.out.println(
+                ConsoleColors.BLUE + "|" + ConsoleColors.RESET
+                        + ConsoleColors.WHITE
+                        + String.format("%-" + INNER_WIDTH + "s", text)
+                        + ConsoleColors.RESET
+                        + ConsoleColors.BLUE + "|" + ConsoleColors.RESET
+        );
+    }
+
+    private void printMenuOption(int number, String description) {
+        System.out.println(
+                ConsoleColors.BLUE + "|" + ConsoleColors.RESET
+                        + " "
+                        + ConsoleColors.BLUE + "[" + number + "]"
+                        + ConsoleColors.RESET
+                        + ConsoleColors.WHITE + " " + description
+                        + ConsoleColors.RESET
+                        + " ".repeat(
+                        Math.max(
+                                0,
+                                INNER_WIDTH - description.length() - 6
+                        )
+                )
+                        + ConsoleColors.BLUE + "|" + ConsoleColors.RESET
+        );
+    }
+
+    private void printWhitePrompt(String message) {
+        System.out.print(ConsoleColors.WHITE + message + ConsoleColors.RESET);
+    }
+
+    private void printSectionHeader(String title) {
+        System.out.println();
+
+        printBorder();
+        printCenteredLine(title);
+        printBorder();
+    }
+
     public void displayDentalServiceMenu() {
-        System.out.println("\n========== DENTAL SERVICE MANAGEMENT ==========");
-        System.out.println("1. Add New Dental Service");
-        System.out.println("2. View All Dental Services");
-        System.out.println("3. Search Dental Service by ID");
-        System.out.println("4. Update Dental Service");
-        System.out.println("5. Delete Dental Service");
-        System.out.println("0. Back to Dashboard");
-        System.out.println("===============================================");
-        System.out.print("Enter your choice: ");
+
+        printSectionHeader("DENTAL SERVICE MANAGEMENT");
+
+        printMenuOption(1, "Add New Dental Service");
+        printMenuOption(2, "View All Dental Services");
+        printMenuOption(3, "Search Dental Service by ID");
+        printMenuOption(4, "Update Dental Service");
+        printMenuOption(5, "Delete Dental Service");
+        printMenuOption(0, "Back to Dashboard");
+
+        printBorder();
+
+        printWhitePrompt("Enter your choice: ");
     }
 
     public int getMenuChoice() {
@@ -35,30 +116,38 @@ public class DentalServiceView {
 
         DentalService dentalService = new DentalService();
 
-        System.out.println("\n========== DENTAL SERVICE INFORMATION ==========");
+        printSectionHeader("DENTAL SERVICE INFORMATION");
 
-        System.out.print("Service Name: ");
+        printWhitePrompt("Service Name: ");
         String serviceName = scanner.nextLine().trim();
 
         if (serviceName.isEmpty()) {
-            System.out.println("Service name cannot be empty.");
+            System.out.println(
+                    ConsoleColors.WHITE
+                            + "Service name cannot be empty."
+                            + ConsoleColors.RESET
+            );
             return null;
         }
 
         dentalService.setServiceName(serviceName);
 
-        System.out.print("Description: ");
+        printWhitePrompt("Description: ");
         String description = scanner.nextLine().trim();
         dentalService.setDescription(description);
 
-        System.out.print("Service Fee: ");
+        printWhitePrompt("Service Fee: ");
 
         try {
             BigDecimal serviceFee =
                     new BigDecimal(scanner.nextLine().trim());
 
             if (serviceFee.signum() < 0) {
-                System.out.println("Service fee cannot be negative.");
+                System.out.println(
+                        ConsoleColors.WHITE
+                                + "Service fee cannot be negative."
+                                + ConsoleColors.RESET
+                );
                 return null;
             }
 
@@ -66,12 +155,14 @@ public class DentalServiceView {
 
         } catch (NumberFormatException e) {
             System.out.println(
-                    "Invalid service fee. Please enter a valid amount."
+                    ConsoleColors.WHITE
+                            + "Invalid service fee. Please enter a valid amount."
+                            + ConsoleColors.RESET
             );
             return null;
         }
 
-        System.out.print("Status (Available/Unavailable): ");
+        printWhitePrompt("Status (Available/Unavailable): ");
         String status = scanner.nextLine().trim();
 
         if (status.equalsIgnoreCase("Available")) {
@@ -82,7 +173,9 @@ public class DentalServiceView {
 
         } else {
             System.out.println(
-                    "Invalid status. Use Available or Unavailable."
+                    ConsoleColors.WHITE
+                            + "Invalid status. Use Available or Unavailable."
+                            + ConsoleColors.RESET
             );
             return null;
         }
@@ -91,14 +184,18 @@ public class DentalServiceView {
     }
 
     public int getServiceId() {
-        System.out.print("Enter Dental Service ID: ");
+        printWhitePrompt("Enter Dental Service ID: ");
         return readInt();
     }
 
     public void displayDentalService(DentalService dentalService) {
 
         if (dentalService == null) {
-            System.out.println("\nDental service not found.");
+            System.out.println(
+                    ConsoleColors.WHITE
+                            + "\nDental service not found."
+                            + ConsoleColors.RESET
+            );
             return;
         }
 
@@ -162,11 +259,19 @@ public class DentalServiceView {
     }
 
     public void displaySuccessMessage(String message) {
-        System.out.println("\nSUCCESS: " + message);
+        System.out.println(
+                ConsoleColors.WHITE
+                        + "\nSUCCESS: " + message
+                        + ConsoleColors.RESET
+        );
     }
 
     public void displayErrorMessage(String message) {
-        System.out.println("\nERROR: " + message);
+        System.out.println(
+                ConsoleColors.WHITE
+                        + "\nERROR: " + message
+                        + ConsoleColors.RESET
+        );
     }
 
     private int readInt() {
@@ -174,7 +279,9 @@ public class DentalServiceView {
             return Integer.parseInt(scanner.nextLine().trim());
         } catch (NumberFormatException e) {
             System.out.println(
-                    "Invalid input. Please enter a valid number."
+                    ConsoleColors.WHITE
+                            + "Invalid input. Please enter a valid number."
+                            + ConsoleColors.RESET
             );
             return -1;
         }

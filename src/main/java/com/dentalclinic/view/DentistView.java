@@ -1,11 +1,25 @@
 package com.dentalclinic.view;
 
 import com.dentalclinic.model.Dentist;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class DentistView {
+
+    public class ConsoleColors {
+
+        public static final String BLUE = "\u001B[34m";
+        public static final String WHITE = "\u001B[37m";
+        public static final String RESET = "\u001B[0m";
+
+        private ConsoleColors() {
+        }
+    }
+
+    private static final int BOX_WIDTH = 60;
+    private static final int INNER_WIDTH = BOX_WIDTH - 2;
 
     private final Scanner scanner;
 
@@ -13,16 +27,76 @@ public class DentistView {
         this.scanner = scanner;
     }
 
+    private void printBorder() {
+        System.out.println(
+                ConsoleColors.BLUE
+                        + "+" + "-".repeat(INNER_WIDTH) + "+"
+                        + ConsoleColors.RESET
+        );
+    }
+
+    private void printCenteredLine(String text) {
+        int totalPadding = INNER_WIDTH - text.length();
+        int leftPadding = totalPadding / 2;
+        int rightPadding = totalPadding - leftPadding;
+
+        System.out.println(
+                ConsoleColors.BLUE
+                        + "|"
+                        + " ".repeat(Math.max(0, leftPadding))
+                        + text
+                        + " ".repeat(Math.max(0, rightPadding))
+                        + "|"
+                        + ConsoleColors.RESET
+        );
+    }
+
+    private void printMenuOption(int number, String description) {
+        System.out.println(
+                ConsoleColors.BLUE + "|" + ConsoleColors.RESET
+                        + " "
+                        + ConsoleColors.BLUE + "[" + number + "]"
+                        + ConsoleColors.RESET
+                        + ConsoleColors.WHITE + " " + description
+                        + ConsoleColors.RESET
+                        + " ".repeat(
+                        Math.max(
+                                0,
+                                INNER_WIDTH - description.length() - 6
+                        )
+                )
+                        + ConsoleColors.BLUE + "|" + ConsoleColors.RESET
+        );
+    }
+
+    private void printSectionHeader(String title) {
+        System.out.println();
+
+        printBorder();
+        printCenteredLine(title);
+        printBorder();
+    }
+
+    private void printWhitePrompt(String message) {
+        System.out.print(
+                ConsoleColors.WHITE + message + ConsoleColors.RESET
+        );
+    }
+
     public void displayDentistMenu() {
-        System.out.println("\n========== DENTIST MANAGEMENT ==========");
-        System.out.println("1. Add Dentist");
-        System.out.println("2. View All Dentists");
-        System.out.println("3. Search Dentist by ID");
-        System.out.println("4. Update Dentist Information");
-        System.out.println("5. Delete Dentist");
-        System.out.println("0. Back to Dashboard");
-        System.out.println("========================================");
-        System.out.print("Enter your choice: ");
+
+        printSectionHeader("DENTIST MANAGEMENT");
+
+        printMenuOption(1, "Add Dentist");
+        printMenuOption(2, "View All Dentists");
+        printMenuOption(3, "Search Dentist by ID");
+        printMenuOption(4, "Update Dentist Information");
+        printMenuOption(5, "Delete Dentist");
+        printMenuOption(0, "Back to Dashboard");
+
+        printBorder();
+
+        printWhitePrompt("Enter your choice: ");
     }
 
     public int getMenuChoice() {
@@ -30,33 +104,39 @@ public class DentistView {
     }
 
     public Dentist getDentistDetails() {
+
         Dentist dentist = new Dentist();
 
-        System.out.println("\n========== DENTIST INFORMATION ==========");
+        printSectionHeader("DENTIST INFORMATION");
 
-        System.out.print("User ID: ");
+        printWhitePrompt("User ID: ");
         dentist.setUserId(readInt());
 
-        System.out.print("Specialization: ");
+        printWhitePrompt("Specialization: ");
         dentist.setSpecialization(scanner.nextLine());
 
-        System.out.print("License Number: ");
+        printWhitePrompt("License Number: ");
         dentist.setLicenseNumber(scanner.nextLine());
 
-        System.out.print("Availability: ");
+        printWhitePrompt("Availability: ");
         dentist.setAvailability(scanner.nextLine());
 
         return dentist;
     }
 
     public int getDentistId() {
-        System.out.print("Enter Dentist ID: ");
+        printWhitePrompt("Enter Dentist ID: ");
         return readInt();
     }
 
     public void displayDentist(Dentist dentist) {
+
         if (dentist == null) {
-            System.out.println("\nDentist not found.");
+            System.out.println(
+                    ConsoleColors.WHITE
+                            + "\nDentist not found."
+                            + ConsoleColors.RESET
+            );
             return;
         }
 
@@ -85,6 +165,7 @@ public class DentistView {
     }
 
     public void displayAllDentists(List<Dentist> dentists) {
+
         List<String[]> rows = new ArrayList<>();
 
         if (dentists != null) {
@@ -114,11 +195,19 @@ public class DentistView {
     }
 
     public void displaySuccessMessage(String message) {
-        System.out.println("\n" + message);
+        System.out.println(
+                ConsoleColors.WHITE
+                        + "\n" + message
+                        + ConsoleColors.RESET
+        );
     }
 
     public void displayErrorMessage(String message) {
-        System.out.println("\nError: " + message);
+        System.out.println(
+                ConsoleColors.WHITE
+                        + "\nError: " + message
+                        + ConsoleColors.RESET
+        );
     }
 
     private int readInt() {
